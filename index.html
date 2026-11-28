@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf5f7">
-  <meta name="description" content="Nate Powell builds software for real-world systems: student products, transit simulation, reinforcement learning, and autonomy. Explore engineering case studies and live projects.">
+  <meta name="theme-color" content="#fafae8">
+  <meta name="description" content="Nate Powell builds social products, simulations and AI systems. Featured: Kinora, a dating and friendship platform built around shared experiences. Also Quadmates, TransitOps and MergerLab.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Nate Powell — Software, simulation & autonomy">
-  <meta property="og:description" content="Software, AI, and projects I've been working on.">
+  <meta property="og:title" content="Hey, I’m Nate Powell — products, simulation & AI">
+  <meta property="og:description" content="Kinora, Quadmates, TransitOps, MergerLab and more.">
   <meta property="og:url" content="https://personal-website-ten-lyart.vercel.app/">
   <meta property="og:image" content="https://personal-website-ten-lyart.vercel.app/assets/social-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -18,367 +18,175 @@
   <meta name="twitter:image" content="https://personal-website-ten-lyart.vercel.app/assets/social-preview.png">
   <title>Nate Powell — Personal Website</title>
   <link rel="icon" type="image/svg+xml" href="assets/np-mark.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
-  <script src="interests.js" defer></script>
-  <script src="media.js" defer></script>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
-  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
-    <div class="site-header-inner container">
-      <a class="brand" href="#top" aria-label="Nate Powell, homepage">
-        <span class="brand-mark">NP<span class="brand-point">.</span></span>
-        <span class="brand-description"><strong>Nate Powell</strong></span>
-      </a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#projects">Projects</a><a href="#about">About</a><a href="#explore">Explore</a>
-        <a href="#approach">Approach</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Nate Powell, homepage">NP<span aria-hidden="true"></span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a><a href="#range">Range</a><a href="#about">About</a><a href="resumes.html">Résumé</a>
       </nav>
-      <div class="nav-actions">
-        <a class="nav-resume" href="resumes.html">Résumé <span aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation"><span></span><span></span></button>
-      </div>
+      <a class="pill pill-dark pill-sm" href="#contact">Get in touch</a>
     </div>
-    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
-      <a href="#projects">Projects</a><a href="#about">About</a>
-      <a href="#experience">Experience</a><a href="#contact">Contact</a>
-      <a href="resumes.html">Résumé <span>↗</span></a>
-    </nav>
   </header>
 
   <main id="content">
-    <div class="pool-opening">
-      <div class="pool-water" aria-hidden="true"></div>
-      <div class="pool-deck" aria-hidden="true">
-        <span>01</span><span>02</span><span>03</span><span>04</span>
-      </div>
-      <section class="hero container" aria-labelledby="heroTitle">
-        <div class="hero-copy">
-          <p class="hero-kicker">University of Waterloo · Software &amp; AI</p>
-          <h1 id="heroTitle">Nate<br>Powell<span>.</span></h1>
-          <p class="hero-subtitle">I build software people can use, from finding a study partner to testing how a bus network responds to a disruption.</p>
-          <div class="hero-actions">
-            <a class="button button-solid" href="projects/kinora.html">Featured project: Kinora <span aria-hidden="true">↗</span></a>
-            <a class="button button-text" href="https://n23224.substack.com/p/beyond-large-language-models-rethinking" target="_blank" rel="noopener noreferrer">Featured research: Social intelligence <span aria-hidden="true">↗</span></a>
-            <a class="button button-solid" href="#projects">See my work <span aria-hidden="true">↓</span></a>
-            <a class="button button-text" href="resumes.html">Résumé <span aria-hidden="true">↗</span></a>
-            <a class="button button-text" href="#interests">Swimming, climbing &amp; piano <span aria-hidden="true">↓</span></a>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">University of Waterloo · Software &amp; AI</p>
+          <h1 id="heroTitle"><span class="hey">Hey,</span><span class="name">I’m <mark>Nate Powell.</mark></span></h1>
+          <p class="hero-sub">I build <b>social products, simulations and AI systems</b>, from a dating platform built on shared experiences to a model that tells you when it shouldn’t guess.</p>
+          <div class="cta-row">
+            <a class="pill pill-dark" href="#projects">See my projects <span aria-hidden="true">↓</span></a>
+            <a class="pill pill-lime" href="projects/kinora.html">Meet Kinora <span aria-hidden="true">→</span></a>
+            <a class="pill pill-line" href="resumes.html">Résumé <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+        <figure class="portrait">
+          <!-- Swap for a real portrait: replace this src with e.g. assets/portrait.jpg and update the alt text. -->
+          <img src="assets/portrait-placeholder.svg" alt="Placeholder for Nate Powell’s portrait" width="600" height="720" fetchpriority="high">
+          <figcaption>Waterloo, Canada</figcaption>
+        </figure>
+      </div>
+    </section>
 
-        <aside class="studio-console" id="explore" aria-label="Project scoreboard">
-          <div class="console-bar"><span class="scoreboard-light" aria-hidden="true"></span><span>Project scoreboard</span><span class="console-bar-right" aria-hidden="true">NP / WATERLOO</span></div>
-          <div class="console-tabs" role="tablist" aria-label="Choose a project lane">
-            <button id="tab-quadmates" class="console-tab active" role="tab" aria-selected="true" aria-controls="panel-quadmates" data-scene="quadmates" data-case="projects/quadmates.html" data-live="https://quadmates.ca" type="button">Lane 01 <span>Quadmates</span></button>
-            <button id="tab-transit" class="console-tab" role="tab" aria-selected="false" aria-controls="panel-transit" data-scene="transit" data-case="projects/transitops.html" data-live="https://transitops-phi.vercel.app/" tabindex="-1" type="button">Lane 02 <span>TransitOps</span></button>
-            <button id="tab-neurosim" class="console-tab" role="tab" aria-selected="false" aria-controls="panel-neurosim" data-scene="neurosim" data-case="projects/neurosim.html" data-live="neurosim-mission.html" tabindex="-1" type="button">Lane 03 <span>NeuroSim</span></button>
-            <button id="tab-staff" class="console-tab" role="tab" aria-selected="false" aria-controls="panel-staff" data-scene="staff" data-case="projects/staffflow.html" data-live="https://staff-management-app-da8r.vercel.app/" tabindex="-1" type="button">Lane 04 <span>Staffflow</span></button>
-          </div>
-          <div class="console-viewport">
-            <div id="panel-quadmates" class="scene" role="tabpanel" aria-labelledby="tab-quadmates" tabindex="0">
-              <img src="assets/project-media/quadmates.jpg" alt="Screenshot of the public Quadmates website" width="1365" height="768" fetchpriority="high">
-            </div>
-            <div id="panel-transit" class="scene" role="tabpanel" aria-labelledby="tab-transit" tabindex="0" hidden>
-              <img src="assets/project-media/transitops.jpg" alt="Screenshot of the TransitOps simulation dashboard" width="1365" height="768" decoding="async">
-            </div>
-            <div id="panel-neurosim" class="scene" role="tabpanel" aria-labelledby="tab-neurosim" tabindex="0" hidden>
-              <img src="assets/project-media/neurosim-diagram.svg" alt="Diagram of NeuroSim’s rocket landing model and controls" width="1200" height="675" decoding="async">
-            </div>
-            <div id="panel-staff" class="scene" role="tabpanel" aria-labelledby="tab-staff" tabindex="0" hidden>
-              <img src="assets/project-media/staffflow.jpg" alt="Screenshot of the public Staffflow website" width="1365" height="768" decoding="async">
-            </div>
-          </div>
-          <div class="console-info">
-            <div aria-live="polite"><h2 id="consoleTitle">Quadmates</h2><p id="consoleCopy">Find a study partner and make a plan to meet.</p></div>
-            <div class="console-actions"><a id="consoleLive" href="https://quadmates.ca" target="_blank" rel="noopener noreferrer">Open Quadmates ↗</a><a id="consoleCase" href="projects/quadmates.html">Case study ↗</a></div>
-          </div>
-        </aside>
-      </section>
+    <div class="strip" aria-label="What I work on">
+      <div class="strip-track">
+        <ul>
+          <li>Full-stack products</li><li class="star" aria-hidden="true">✳</li><li class="ghost">3D prototypes</li><li class="star" aria-hidden="true">✳</li><li>Simulation</li><li class="star" aria-hidden="true">✳</li><li class="ghost">Applied AI</li><li class="star" aria-hidden="true">✳</li><li>Evaluation</li><li class="star" aria-hidden="true">✳</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Full-stack products</li><li class="star">✳</li><li class="ghost">3D prototypes</li><li class="star">✳</li><li>Simulation</li><li class="star">✳</li><li class="ghost">Applied AI</li><li class="star">✳</li><li>Evaluation</li><li class="star">✳</li>
+        </ul>
+      </div>
     </div>
 
-    <section class="interest-section" id="about" aria-labelledby="interests">
-      <div class="container">
-        <h2 id="interests">Outside of software</h2>
-        <div class="interest-grid">
-          <article class="interest-card">
-            <div class="interest-visual swim-lanes" aria-hidden="true">
-              <div class="swim-lane"><span>1</span></div>
-              <div class="swim-lane swim-lane-active"><span>2</span></div>
-              <div class="swim-lane"><span>3</span></div>
-              <div class="swim-lane"><span>4</span></div>
-            </div>
-            <div class="interest-copy"><h3>Competitive swimming</h3><p>I swam with Swim Ottawa and went on to work as a lifeguard and swim instructor.</p><a href="#explore">Back to the scoreboard ↑</a></div>
-          </article>
-          <article class="interest-card">
-            <div class="interest-visual climbing-wall" aria-label="Practice climbing route">
-              <span class="climb-hold" style="--x:20%;--y:29%;--tilt:28deg" aria-hidden="true"></span>
-              <span class="climb-hold" style="--x:75%;--y:54%;--tilt:-24deg" aria-hidden="true"></span>
-              <span class="climb-hold" style="--x:83%;--y:82%;--tilt:10deg" aria-hidden="true"></span>
-              <button class="climb-hold route-hold" style="--x:26%;--y:80%;--tilt:-17deg" type="button" aria-label="Hold 1, start">1</button>
-              <button class="climb-hold route-hold" style="--x:51%;--y:63%;--tilt:17deg" type="button" aria-label="Hold 2">2</button>
-              <button class="climb-hold route-hold" style="--x:39%;--y:37%;--tilt:-13deg" type="button" aria-label="Hold 3">3</button>
-              <button class="climb-hold route-hold" style="--x:68%;--y:20%;--tilt:9deg" type="button" aria-label="Hold 4, finish">4</button>
-            </div>
-            <div class="interest-copy"><h3>Rock climbing</h3><p>Follow the blue holds from start to finish.</p><span class="interest-status" id="climb-status" role="status"></span><button class="interest-action" id="climb-reset" type="button" hidden>Reset route</button></div>
-          </article>
-          <article class="interest-card">
-            <div class="interest-visual piano-visual">
-              <div class="piano-keys" aria-label="Play piano">
-                <button class="white-key" type="button" data-note="60" aria-label="C4">C</button>
-                <button class="white-key" type="button" data-note="62" aria-label="D4">D</button>
-                <button class="white-key" type="button" data-note="64" aria-label="E4">E</button>
-                <button class="white-key" type="button" data-note="65" aria-label="F4">F</button>
-                <button class="white-key" type="button" data-note="67" aria-label="G4">G</button>
-                <button class="white-key" type="button" data-note="69" aria-label="A4">A</button>
-                <button class="white-key" type="button" data-note="71" aria-label="B4">B</button>
-                <button class="white-key" type="button" data-note="72" aria-label="C5">C</button>
-                <button class="black-key" style="--position:1" type="button" data-note="61" aria-label="C sharp 4"></button>
-                <button class="black-key" style="--position:2" type="button" data-note="63" aria-label="D sharp 4"></button>
-                <button class="black-key" style="--position:4" type="button" data-note="66" aria-label="F sharp 4"></button>
-                <button class="black-key" style="--position:5" type="button" data-note="68" aria-label="G sharp 4"></button>
-                <button class="black-key" style="--position:6" type="button" data-note="70" aria-label="A sharp 4"></button>
-              </div>
-            </div>
-            <div class="interest-copy"><h3>Piano</h3><p>Play a few notes or listen to a short piano phrase.</p><button class="interest-action" id="piano-phrase" type="button">Play phrase</button><span class="interest-status" id="piano-status" role="status"></span></div>
-          </article>
+    <section id="projects" aria-labelledby="projectsTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><p class="eyebrow">01 / Featured project</p><h2 id="projectsTitle">Kinora.</h2></div>
+          <p>The project I’m putting the most into right now.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="flagship-section" id="flagship" aria-labelledby="flagship-title">
-      <div class="container">
-        <div class="flagship-heading">
-          <div><h2 id="flagship-title">Try the <em>simulators.</em></h2>
-            <p>Run a transit dispatch scenario or take manual control of a rocket landing.</p>
+        <article class="feature" aria-labelledby="kinoraTitle">
+          <div class="feature-copy">
+            <p class="eyebrow">Founder project · Dating &amp; friendship</p>
+            <h3 id="kinoraTitle">Kinora</h3>
+            <p class="lede">Friendships and dating that start with a shared experience instead of a swipe. Build your Kin, an original, customisable avatar, then meet people through games, small 3D places and real conversation.</p>
+            <ul class="facts">
+              <li>18+ only, with no attractiveness or popularity scoring.</li>
+              <li>AI practice characters are always labelled as AI, never companions.</li>
+              <li>Private by default: every table is protected by row-level security.</li>
+            </ul>
+            <p class="status"><b>Status: private prototype.</b> Accounts, 18+ confirmation, the Kin builder and profiles work today. Shared places, mini-games, AI practice and meeting other people are what I’m building next. Nothing is publicly launched.</p>
+            <ul class="chips" aria-label="Technology"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>React Three Fiber</li></ul>
+            <div class="cta-row"><a class="pill pill-lime" href="projects/kinora.html">Read the Kinora case study <span aria-hidden="true">→</span></a></div>
           </div>
-          <a href="demos.html" class="flagship-all-link">Open all apps ↗</a>
-        </div>
-        <div class="flagship-grid">
-          <article class="flagship-card" aria-labelledby="flagship-transit-title">
-            <a class="flagship-image" href="https://transitops-phi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the full TransitOps dashboard">
-              <img src="assets/project-media/transitops.jpg" alt="Public TransitOps web dashboard captured from the deployed project" width="1365" height="768" loading="lazy" decoding="async">
-              <span class="flagship-image-tag">RECORDED PUBLIC INTERFACE / 2026</span>
-              <span class="flagship-image-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="flagship-card-body">
-              <div class="flagship-eyebrow"><span>01 / TRANSIT SIMULATION</span><span>LIVE WEB APP</span></div>
-              <h3 id="flagship-transit-title">TransitOps</h3>
-              <p>Run a Waterloo-inspired control simulation. Test demand surges, disruptions and adaptive dispatch; compare modeled waiting times and completed journeys.</p>
-              <div class="flagship-metadata"><span>Python + FastAPI</span><span>SUMO / TraCI</span><span>MapLibre</span></div>
-              <div class="flagship-actions"><a class="flagship-launch" href="https://transitops-phi.vercel.app/" target="_blank" rel="noopener noreferrer">Launch full app <span aria-hidden="true">↗</span></a><a href="projects/transitops.html">Read the case study ↗</a></div>
-              <p class="flagship-disclosure">Simulated corridor, not live GRT data. SUMO requires its separately hosted service.</p>
-            </div>
-          </article>
-          <article class="flagship-card" aria-labelledby="flagship-neuro-title">
-            <a class="flagship-image flagship-image-neuro" href="neurosim-mission.html" aria-label="Open NeuroSim Mission Control">
-              <img src="assets/project-media/neurosim-diagram.svg" alt="Source-derived NeuroSim simulation diagram, not a captured AI landing" width="1200" height="675" loading="lazy" decoding="async">
-              <span class="flagship-image-tag">SOURCE-BASED VISUAL / NOT FLIGHT FOOTAGE</span>
-              <span class="flagship-image-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="flagship-card-body">
-              <div class="flagship-eyebrow"><span>02 / CONTROL ENGINEERING</span><span>INTERACTIVE MODEL</span></div>
-              <h3 id="flagship-neuro-title">NeuroSim 2.0</h3>
-              <p>Take manual control of a rocket landing, inspect flight telemetry, change planets and replay the simulated descent.</p>
-              <div class="flagship-metadata"><span>Rocket dynamics</span><span>Telemetry</span><span>Flight replay</span></div>
-              <div class="flagship-actions"><a class="flagship-launch" href="neurosim-mission.html">Launch Mission Control <span aria-hidden="true">↗</span></a><a href="projects/neurosim.html">Read the case study ↗</a></div>
-              <p class="flagship-disclosure">Source-derived manual simulator; no published trained PPO checkpoint is running.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="projects-section" id="projects" aria-labelledby="projectsTitle">
-      <div class="container">
-        <div class="section-heading">
-          <div><h2 id="projectsTitle">Selected <em>work.</em></h2></div>
-          <p>Explore the apps, or read the case studies for the decisions and experiments behind them.</p>
-        </div>
-        <div class="project-tools">
-          <div class="project-filters" role="group" aria-label="Filter projects">
-            <button class="filter-button selected" type="button" data-filter="all" aria-pressed="true">All projects <span>06</span></button>
-            <button class="filter-button" type="button" data-filter="product" aria-pressed="false">Products</button>
-            <button class="filter-button" type="button" data-filter="simulation" aria-pressed="false">Simulation</button>
-            <button class="filter-button" type="button" data-filter="autonomy" aria-pressed="false">Autonomy</button>
+          <div class="feature-media">
+            <figure class="shot">
+              <img src="assets/project-media/kinora.jpg" alt="Kinora landing page: ‘Meet people by doing something together’, with an illustration of two avatars sharing a table" width="1365" height="768" loading="lazy" decoding="async">
+              <figcaption>Captured from the running prototype (local build). The illustration on the page is concept art, not a gameplay screenshot.</figcaption>
+            </figure>
           </div>
-          <span class="results-count" id="resultsCount" aria-live="polite">Showing 6 projects</span>
-        </div>
-
-        <div class="project-grid" id="projectGrid">
-          <article class="project-card project-card-featured" data-project-card data-media-project="quadmates" data-category="product">
-            <div class="work-art art-quadmates" aria-hidden="true">
-              <div class="art-grid"></div><div class="flow-orb orb-one">01</div><div class="flow-orb orb-two">02</div><div class="flow-orb orb-three">03</div>
-              <div class="connector connector-one"></div><div class="connector connector-two"></div><div class="art-main-badge"><span>Q</span><strong>Quadmates</strong><small>Find your people.</small></div>
-              <span class="visual-corner">DISCOVERY / COORDINATION</span>
-            </div>
-            <div class="project-card-content"><div class="project-topline"><span>01 / PRODUCT ENGINEERING</span><span class="project-state">LIVE APP</span></div>
-              <h3><a href="projects/quadmates.html">Quadmates <span aria-hidden="true">↗</span></a></h3>
-              <p>Making it easier to find study partners and actually coordinate a session. Discovery stays open; matching is a suggestion, not a gatekeeper.</p>
-              <div class="project-stack"><span>React</span><span>Express</span><span>Supabase</span></div>
-              <div class="project-bottom"><a href="projects/quadmates.html">Explore case study <span aria-hidden="true">↗</span></a><a class="try-link" href="https://quadmates.ca" target="_blank" rel="noopener noreferrer">Open Quadmates ↗</a></div>
-            </div>
-          </article>
-
-          <article class="project-card project-card-featured" data-project-card data-media-project="transitops" data-category="simulation">
-            <div class="work-art art-transit" aria-hidden="true">
-              <div class="route-map"><svg viewBox="0 0 590 270" xmlns="http://www.w3.org/2000/svg"><path d="M-20 196 L125 196 L211 98 L378 98 L465 169 L610 169" stroke="#a6f17e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 196 L125 196 L211 98 L378 98 L465 169 L610 169" stroke="#0d251b" stroke-width="2.4" stroke-dasharray="7 12" fill="none"/><g fill="#0d251b" stroke="#e8f8d3" stroke-width="3"><circle cx="125" cy="196" r="15"/><circle cx="211" cy="98" r="15"/><circle cx="378" cy="98" r="15"/><circle cx="465" cy="169" r="15"/></g><g fill="#eaf8e0" font-family="monospace" font-size="13"><text x="104" y="233">A</text><text x="201" y="61">B</text><text x="369" y="61">C</text><text x="456" y="206">D</text></g><rect x="263" y="78" width="54" height="39" rx="9" fill="#f3f9ed"/><rect x="271" y="84" width="30" height="10" rx="2" fill="#304e36"/><circle cx="278" cy="117" r="6" fill="#12251b"/><circle cx="304" cy="117" r="6" fill="#12251b"/></svg></div>
-              <span class="visual-corner">CONTROL / COMPARISON</span><span class="art-meta">RULES ≠ OUTCOMES</span>
-            </div>
-            <div class="project-card-content"><div class="project-topline"><span>02 / TRANSIT SIMULATION</span><span class="project-state">EXPERIMENT</span></div>
-              <h3><a href="projects/transitops.html">TransitOps <span aria-hidden="true">↗</span></a></h3>
-              <p>A transit operations simulator for testing how dispatch decisions affect passenger service. One adaptive strategy performed worse than the baseline—and that mattered.</p>
-              <div class="project-stack"><span>Python</span><span>FastAPI</span><span>SUMO / TraCI</span></div>
-              <div class="project-bottom"><a href="projects/transitops.html">Explore case study <span aria-hidden="true">↗</span></a><a class="try-link" href="https://transitops-phi.vercel.app/" target="_blank" rel="noopener noreferrer">Open application ↗</a></div>
-            </div>
-          </article>
-
-          <article class="project-card" data-project-card data-media-project="staffflow" data-category="product">
-            <div class="work-art art-staff" aria-hidden="true">
-              <div class="mini-workspace"><div class="mini-sidebar"><span></span><span></span><span></span><span></span></div><div class="mini-main"><i>Operations</i><div class="mini-metrics"><span>Hiring</span><span>People</span><span>Work</span></div><div class="mini-lines"><span></span><span></span><span></span></div></div></div>
-              <span class="visual-corner">INTERNAL TOOLS / PEOPLE</span>
-            </div>
-            <div class="project-card-content"><div class="project-topline"><span>03 / PEOPLE OPERATIONS</span><span class="project-state">INTERNAL APP</span></div>
-              <h3><a href="projects/staffflow.html">Staffflow <span aria-hidden="true">↗</span></a></h3>
-              <p>A team workspace built for Quadmates: hiring, assessments, onboarding, time tracking and project coordination.</p>
-              <div class="project-stack"><span>React</span><span>Node.js</span><span>Postgres</span></div>
-              <div class="project-bottom"><a href="projects/staffflow.html">Explore case study <span aria-hidden="true">↗</span></a><a class="try-link" href="https://staff-management-app-da8r.vercel.app/" target="_blank" rel="noopener noreferrer">Open app ↗</a></div>
-            </div>
-          </article>
-
-          <article class="project-card" data-project-card data-media-project="neurosim" data-category="autonomy">
-            <div class="work-art art-neuro" aria-hidden="true"><div class="neuro-rings"><span></span><span></span><span></span></div><div class="rocket-shape"><span class="rocket-nose"></span><span class="rocket-body"></span><span class="rocket-flame"></span></div><span class="visual-corner">LEARNING / CLOSED-LOOP CONTROL</span></div>
-            <div class="project-card-content"><div class="project-topline"><span>04 / REINFORCEMENT LEARNING</span><span class="project-state">EXPERIMENT</span></div>
-              <h3><a href="projects/neurosim.html">NeuroSim 2.0 <span aria-hidden="true">↗</span></a></h3>
-              <p>Training and evaluating landing policies in a simulated rocket environment, with a focus on whether the controller really lands.</p>
-              <div class="project-stack"><span>Python</span><span>Gymnasium</span><span>PPO</span></div>
-              <div class="project-bottom"><a href="projects/neurosim.html">Explore case study <span aria-hidden="true">↗</span></a><a href="https://github.com/Tophacks/NeuroSim-2.0" target="_blank" rel="noopener noreferrer">Repository ↗</a><a class="try-link" href="neurosim-mission.html">Launch Mission Control ↗</a></div>
-            </div>
-          </article>
-
-          <article class="project-card" data-project-card data-media-project="transitops-m" data-category="simulation">
-            <div class="work-art art-depot" aria-hidden="true"><img src="assets/depot-b-preview.svg" alt="" loading="lazy"><span class="visual-corner">FLEET LOGIC / HARDWARE CONCEPT</span></div>
-            <div class="project-card-content"><div class="project-topline"><span>05 / PHYSICAL SYSTEMS</span><span class="project-state">CONCEPT</span></div>
-              <h3><a href="projects/transitops-m.html">TransitOps-M <span aria-hidden="true">↗</span></a></h3>
-              <p>Exploring how miniature buses reserve bays, confirm docking and recover safely from faults before hardware integration.</p>
-              <div class="project-stack"><span>Python</span><span>State machines</span><span>CAD</span></div>
-              <div class="project-bottom"><a href="projects/transitops-m.html">Explore case study <span aria-hidden="true">↗</span></a><a href="https://github.com/Tophacks/TransitOps-M" target="_blank" rel="noopener noreferrer">Repository ↗</a><a class="try-link" href="full/transitops-m.html">Open app ↗</a></div>
-            </div>
-          </article>
-
-          <article class="project-card" data-project-card data-media-project="vision" data-category="autonomy">
-            <div class="work-art art-vision" aria-hidden="true"><div class="scan-field"><span class="scan-person"><i></i><b></b></span><div class="scan-frame"><span>PERSON 01</span></div><div class="scan-line"></div></div><span class="visual-corner">PERCEPTION / IMAGE PROCESSING</span></div>
-            <div class="project-card-content"><div class="project-topline"><span>06 / COMPUTER VISION</span><span class="project-state">EARLIER WORK</span></div>
-              <h3><a href="projects/vision.html">Person detection <span aria-hidden="true">↗</span></a></h3>
-              <p>An earlier OpenCV prototype exploring camera capture, bounded processing and the trade-off between speed and coverage.</p>
-              <div class="project-stack"><span>OpenCV</span><span>Python</span><span>Tkinter</span></div>
-              <div class="project-bottom"><a href="projects/vision.html">Explore case study <span aria-hidden="true">↗</span></a><a href="https://github.com/Tophacks/Real-Time-Person-Detection" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="vision-app.html" class="try-link">Launch person detector ↗</a></div>
-            </div>
-          </article>
-        </div>
-        <a class="all-work-link" href="engineering.html"><span>Read the full engineering notebook</span><span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </section>
 
-    <section class="approach-section" id="approach" aria-labelledby="approachTitle">
-      <div class="container approach-grid">
-        <div class="approach-intro"><span class="section-index">02 / HOW I THINK</span><h2 id="approachTitle">The interesting part is <em>what happens next.</em></h2>
-          <p>A prototype is a beginning, not the conclusion. I care about what the system does under constraints, what breaks when it meets reality, and whether the result helps anyone.</p>
-          <a href="projects/transitops.html">See a result that challenged my assumptions <span aria-hidden="true">↗</span></a>
+    <section class="range" id="range" aria-labelledby="rangeTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><p class="eyebrow">02 / Range</p><h2 id="rangeTitle">Different problems, same habit.</h2></div>
+          <p>A social product, a simulator and a research evaluation. Each one is built to be tested, and each case study says what didn’t work.</p>
         </div>
-        <div class="approach-list">
-          <div class="approach-item"><span>01</span><div><h3>Build something testable.</h3><p>Make a working slice of the problem so the next decision is informed by evidence, not just intuition.</p></div><b aria-hidden="true">↗</b></div>
-          <div class="approach-item"><span>02</span><div><h3>Model the trade-offs.</h3><p>Performance, complexity, reliability and human experience all matter. The constraints tell you where to look.</p></div><b aria-hidden="true">↗</b></div>
-          <div class="approach-item"><span>03</span><div><h3>Show the unfinished work.</h3><p>Clear limitations and reproducible experiments are more useful than a perfect-sounding demo.</p></div><b aria-hidden="true">↗</b></div>
+        <div class="cards">
+          <article class="card" aria-labelledby="quadTitle">
+            <figure class="shot"><img src="assets/project-media/quadmates.jpg" alt="Screenshot of the public Quadmates website" width="1365" height="768" loading="lazy" decoding="async"></figure>
+            <div class="card-body">
+              <span class="tag">Product · Live app</span>
+              <h3 id="quadTitle">Quadmates</h3>
+              <p>Find a study partner and make a plan to meet. Matches come with reasons: shared courses, overlapping hours and study styles, not a bare score.</p>
+              <ul class="chips"><li>React</li><li>Express</li><li>Supabase</li></ul>
+              <div class="links"><a href="https://quadmates.ca" target="_blank" rel="noopener noreferrer">Open Quadmates ↗</a><a href="projects/quadmates.html">Case study →</a></div>
+            </div>
+          </article>
+          <article class="card" aria-labelledby="transitTitle">
+            <figure class="shot"><img src="assets/project-media/transitops.jpg" alt="Screenshot of the TransitOps simulation dashboard" width="1365" height="768" loading="lazy" decoding="async"></figure>
+            <div class="card-body">
+              <span class="tag">Simulation · Live demo</span>
+              <h3 id="transitTitle">TransitOps</h3>
+              <p>Test how dispatch decisions affect passengers. In the reviewed 60-minute scenario the adaptive strategy waited 11.63 min against 9.92 for the baseline: it did worse, and that was the finding.</p>
+              <ul class="chips"><li>Python</li><li>FastAPI</li><li>SUMO / TraCI</li></ul>
+              <div class="links"><a href="https://transitops-phi.vercel.app/" target="_blank" rel="noopener noreferrer">Open the app ↗</a><a href="projects/transitops.html">Case study →</a></div>
+              <p class="note">Synthetic corridor, not live transit data.</p>
+            </div>
+          </article>
+          <article class="card" aria-labelledby="mergerTitle">
+            <figure class="shot"><img src="assets/project-media/mergerlab.webp" alt="MergerLab case study screen showing the Adobe–Figma historical cutoff and the model’s decision" width="1280" height="900" loading="lazy" decoding="async"></figure>
+            <div class="card-body">
+              <span class="tag">Research · Private repo</span>
+              <h3 id="mergerTitle">MergerLab</h3>
+              <p>Could AI-assisted analysis have flagged Adobe’s proposed $20B Figma deal as unusually risky? The model’s answer was “indeterminate”: too little eligible history to issue a forecast.</p>
+              <ul class="chips"><li>Python</li><li>scikit-learn</li><li>React</li><li>TypeScript</li></ul>
+              <div class="links"><a href="projects/mergerlab.html">Case study →</a></div>
+              <p class="note">Source code is private; the case study is public.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
+    <section class="more" aria-labelledby="moreTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><p class="eyebrow">03 / More work</p><h2 id="moreTitle">And a few more.</h2></div>
+        </div>
+        <ul class="more-list">
+          <li><span class="n">01</span><h3>NeuroSim 2.0</h3><p>A simulated rocket-landing environment with a manual mission-control model and flight replay. No trained policy is claimed.</p><div class="links"><a href="neurosim-mission.html">Mission Control ↗</a><a href="projects/neurosim.html">Case study</a><a href="https://github.com/Tophacks/NeuroSim-2.0" target="_blank" rel="noopener noreferrer">Repo ↗</a></div></li>
+          <li><span class="n">02</span><h3>Staffflow</h3><p>A team workspace built for Quadmates: hiring, assessments, onboarding and time tracking.</p><div class="links"><a href="https://staff-management-app-da8r.vercel.app/" target="_blank" rel="noopener noreferrer">Open app ↗</a><a href="projects/staffflow.html">Case study</a></div></li>
+          <li><span class="n">03</span><h3>TransitOps-M</h3><p>Miniature buses reserving bays, confirming docking and recovering from faults, before any hardware integration.</p><div class="links"><a href="full/transitops-m.html">Open app ↗</a><a href="projects/transitops-m.html">Case study</a><a href="https://github.com/Tophacks/TransitOps-M" target="_blank" rel="noopener noreferrer">Repo ↗</a></div></li>
+          <li><span class="n">04</span><h3>Person detection</h3><p>An earlier OpenCV prototype, now with an on-device browser detector.</p><div class="links"><a href="vision-app.html">Try it ↗</a><a href="projects/vision.html">Case study</a><a href="https://github.com/Tophacks/Real-Time-Person-Detection" target="_blank" rel="noopener noreferrer">Repo ↗</a></div></li>
+        </ul>
+        <a class="pill pill-line all-link" href="engineering.html">Read the full engineering notebook <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">04 / About</p>
+          <h2 id="aboutTitle">Build it, test it, say what happened.</h2>
+          <p>I’m a student at the University of Waterloo. I care about what a system does under real constraints and I try to show the unfinished parts too.</p>
+          <p>Outside software: competitive swimming with Swim Ottawa, climbing and piano.</p>
+          <p><a href="https://n23224.substack.com/p/beyond-large-language-models-rethinking" target="_blank" rel="noopener noreferrer">Read my article on social intelligence ↗</a></p>
+        </div>
+        <ol class="timeline">
+          <li class="incoming"><span class="when">Winter 2027</span><div><h3>Infosys InStep</h3><p>Computer Engineering Intern, AI Agent Engineering, in Bengaluru, India.</p></div></li>
+          <li><span class="when">2026 – present</span><div><h3>UW Orbital</h3><p>Business &amp; Finance Team, University of Waterloo.</p></div></li>
+          <li><span class="when">2024 – present</span><div><h3>City of Ottawa</h3><p>Lifeguard &amp; Swim Instructor, Aquatics.</p></div></li>
+        </ol>
+      </div>
+    </section>
 
-    <section class="career-highlight" id="infosys-highlight" aria-labelledby="infosysHighlightTitle">
-      <div class="container career-highlight-grid">
-        <div class="career-highlight-heading">
-          <span class="section-index">CAREER MILESTONE / WINTER 2027</span>
-          <p class="career-highlight-overline"><span aria-hidden="true">✳</span> INCOMING · INFOSYS INSTEP</p>
-          <h2 id="infosysHighlightTitle">Joining <em>Infosys.</em></h2>
-          <p>Joining Infosys in Bengaluru, India, as a <strong>Computer Engineering Intern</strong> with a focus on <strong>AI Agent Engineering</strong> through the InStep Internship Program.</p>
-          <div class="career-highlight-facts" aria-label="Internship details">
-            <span>WINTER 2027</span><span>BENGALURU, INDIA</span><span>CTO OFFICE</span>
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap">
+        <div class="contact-panel">
+          <p class="eyebrow">05 / Contact</p>
+          <h2 id="contactTitle">Let’s build something useful.</h2>
+          <p>Interested in collaboration, software, simulation or a good engineering question? I’m happy to connect.</p>
+          <div class="cta-row">
+            <a class="pill pill-dark" href="mailto:n2powell@uwaterloo.ca">Get in touch <span aria-hidden="true">↗</span></a>
+            <a class="pill pill-line" href="https://github.com/Tophacks" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="pill pill-line" href="resumes.html">Résumé <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <div class="career-highlight-announcement">
-          <div class="career-highlight-announcement-top"><span>INFOSYS / WINTER 2027</span><span aria-hidden="true">✳</span></div>
-          <div class="career-feature-tabs" aria-label="Explore the internship">
-            <button class="career-feature-tab is-active" type="button" aria-pressed="true" data-feature="role">The role</button>
-            <button class="career-feature-tab" type="button" aria-pressed="false" data-feature="program">InStep</button>
-            <button class="career-feature-tab" type="button" aria-pressed="false" data-feature="location">Bengaluru</button>
-          </div>
-          <div class="career-feature-content" aria-live="polite" aria-atomic="true">
-            <span class="career-feature-label" id="careerFeatureLabel">WHAT I'LL BE FOCUSING ON</span>
-            <h3 id="careerFeatureTitle">AI Agent Engineering</h3>
-            <p id="careerFeatureCopy">I'll be joining as a Computer Engineering Intern, working in AI Agent Engineering. Looking forward to learning a lot and contributing to the team.</p>
-          </div>
-          <div class="career-feature-bottom">
-            <span class="career-highlight-note">Incoming role · Starts Winter 2027</span>
-            <a href="#experience" class="career-feature-link">More about me <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="experience-section" id="experience" aria-labelledby="experienceTitle">
-      <div class="container experience-grid">
-        <div><span class="section-index">03 / OUTSIDE THE CODE</span><h2 id="experienceTitle">What I've <em>been up to.</em></h2>
-          <p>A bit about where I've worked and what I'm getting into next.</p>
-          <a class="inline-arrow" href="resumes.html">View resumes and experience <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="experience-entries">
-          <div><span class="experience-date">WINTER 2027 · INCOMING</span><div><h3>Infosys InStep</h3><p>Computer Engineering Intern · AI Agent Engineering · Bengaluru, India</p></div></div>
-          <div><span class="experience-date">2026 — PRESENT</span><div><h3>UW Orbital</h3><p>Business &amp; Finance Team · University of Waterloo</p></div></div>
-          <div><span class="experience-date">2024 — PRESENT</span><div><h3>City of Ottawa</h3><p>Lifeguard &amp; Swim Instructor · Aquatics</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="personal-timeline container" id="timeline" aria-labelledby="timelineTitle">
-      <span class="section-index">A FEW MILESTONES</span><h2 id="timelineTitle">How I got <em>here.</em></h2>
-      <div class="timeline-list">
-        <details><summary><span>2024</span><strong>Working in aquatics</strong><span class="timeline-plus" aria-hidden="true">+</span></summary><p>Working as a lifeguard and swim instructor taught me a lot about responsibility, communication and showing up for people.</p></details>
-        <details><summary><span>2025</span><strong>University of Waterloo</strong><span class="timeline-plus" aria-hidden="true">+</span></summary><p>Studying at Waterloo and exploring programming, physics, economics and the kinds of problems I want to work on.</p></details>
-        <details><summary><span>2026</span><strong>Building Quadmates and side projects</strong><span class="timeline-plus" aria-hidden="true">+</span></summary><p>Started Quadmates and kept experimenting with transit simulations, AI and rocket landing controls.</p></details>
-        <details><summary><span>Winter 2027</span><strong>Incoming at Infosys InStep</strong><span class="timeline-plus" aria-hidden="true">+</span></summary><p>I'll be joining Infosys in Bengaluru as a Computer Engineering Intern, focusing on AI Agent Engineering.</p></details>
-      </div>
-    </section>
-
-    <section class="notes-section" id="notes" aria-labelledby="notesTitle">
-      <div class="container"><div class="notes-header"><span class="section-index">04 / WHAT I'M INTERESTED IN</span><h2 id="notesTitle">Things I'm <em>exploring.</em></h2></div>
-        <div class="notes-grid">
-          <a href="https://n23224.substack.com/p/beyond-large-language-models-rethinking" target="_blank" rel="noopener noreferrer"><span class="notes-no">RESEARCH ARTICLE / SUBSTACK</span><h3>Beyond Large Language Models: Rethinking the Architecture of Social Intelligence</h3><p>Exploring computational cognition, emotional dynamics and resource-efficient artificial intelligence.</p><span class="notes-arrow" aria-hidden="true">↗</span></a>
-          <a href="projects/neurosim.html"><span class="notes-no">01 / AUTONOMY</span><h3>What happens when the environment changes?</h3><p>Learning systems, safe failure, and closed-loop control.</p><span class="notes-arrow" aria-hidden="true">↗</span></a>
-          <a href="projects/transitops.html"><span class="notes-no">02 / TRANSIT</span><h3>Can operations make smarter decisions together?</h3><p>Dispatch, demand, and system-wide rather than local optimization.</p><span class="notes-arrow" aria-hidden="true">↗</span></a>
-          <a href="projects/quadmates.html"><span class="notes-no">03 / PRODUCTS</span><h3>What makes a useful tool become a habit?</h3><p>Building products for people, not just features.</p><span class="notes-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact" aria-labelledby="contactTitle">
-      <div class="container contact-panel"><div class="contact-head"><span class="section-index">05 / CONTACT</span><span class="contact-asterisk" aria-hidden="true">✳</span></div>
-        <h2 id="contactTitle">Let's build<br><em>something useful.</em></h2>
-        <div class="contact-bottom"><p>Interested in collaboration, software, robotics, infrastructure, or just a good engineering question? I'm happy to connect.</p>
-          <div class="contact-links"><a href="mailto:n2powell@uwaterloo.ca">Get in touch <span aria-hidden="true">↗</span></a><a href="https://github.com/Tophacks" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><a href="#top" class="footer-brand">NP<span>.</span></a><span>NATE POWELL / WATERLOO, CANADA</span><span>© <span id="year">2026</span> NATE POWELL</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+  <footer><div class="wrap"><span>NATE POWELL / WATERLOO, CANADA</span><span>© 2026 NATE POWELL</span><a href="#top">BACK TO TOP ↑</a></div></footer>
 </body>
 </html>

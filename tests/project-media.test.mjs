@@ -22,8 +22,6 @@ test('every project has source-grounded or recorded visual evidence',()=>{
   }
  }
 });
-test('site has project-specific gallery slots',()=>{
- const html=readFileSync(join(root,'index.html'),'utf8');
- for(const id of projects)assert.ok(html.includes('data-media-project="'+id+'"'),id);
- assert.ok(html.includes('media.js'));
+test('case-study pages load the media script for their gallery slots',()=>{
+ for(const id of projects){const page=readFileSync(join(root,'projects',id+'.html'),'utf8');assert.ok(page.includes('media.js'),id);}
 });

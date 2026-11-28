@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Portrait placeholder">
+  <rect width="600" height="720" fill="#d9f56b"/>
+  <circle cx="300" cy="270" r="118" fill="#0b0b0b"/>
+  <path d="M60 720c0-170 110-262 240-262s240 92 240 262z" fill="#0b0b0b"/>
+  <text x="300" y="302" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="96" fill="#d9f56b">NP</text>
+</svg>
