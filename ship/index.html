@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nathaniel Powell — Software, Simulation &amp; Intelligent Systems · Star Destroyer Portfolio</title>
+  <meta name="description" content="Interactive 3D portfolio of Nathaniel Powell (University of Waterloo): software engineering, simulation and AI systems — explored aboard an original, Star Wars-inspired Imperial Star Destroyer. Accessible HTML version included.">
+  <meta name="theme-color" content="#05070b">
+  <meta property="og:title" content="Nathaniel Powell — Star Destroyer Portfolio">
+  <meta property="og:description" content="Software, Simulation &amp; Intelligent Systems. An interactive, unofficial Star Wars-inspired 3D portfolio.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" href="../assets/np-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nathaniel Powell","jobTitle":"Software, Simulation & Intelligent Systems","affiliation":{"@type":"CollegeOrUniversity","name":"University of Waterloo"},"email":"mailto:n2powell@uwaterloo.ca","url":"https://personal-website-ten-lyart.vercel.app/ship/","sameAs":["https://github.com/Tophacks","https://n23224.substack.com/p/beyond-large-language-models-rethinking"]}</script>
+  <script type="module" crossorigin src="./assets/index-Bo2AnP-s.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dk4paIMd.css">
+</head>
+<body>
+  <a class="skip-link" id="skip-classic" href="#classic">Skip the 3D experience — open the accessible portfolio</a>
+
+  <div id="app" aria-label="Interactive 3D Star Destroyer portfolio">
+    <canvas id="gl" tabindex="-1" aria-label="3D view of the Star Destroyer interior. Use the on-screen navigation menu or keyboard shortcuts: M opens the destination menu, number keys 1 to 7 open portfolio sections."></canvas>
+
+    <!-- intro overlays -->
+    <div id="fade" class="layer"></div><div id="flash" class="layer"></div>
+    <div id="lb-top" class="letterbox"></div><div id="lb-bot" class="letterbox"></div>
+    <div id="caption" aria-live="polite"><div class="cap-main"></div><div class="cap-sub"></div></div>
+    <button id="skip-intro" class="btn ghost" hidden>Skip intro <kbd>Esc</kbd></button>
+
+    <!-- boot / start screen -->
+    <section id="boot" role="dialog" aria-modal="true" aria-labelledby="boot-title">
+      <div class="boot-card">
+        <p class="eyebrow">Unofficial Star Wars-inspired fan project</p>
+        <h1 id="boot-title">Nathaniel Powell</h1>
+        <p class="lede">Software, Simulation &amp; Intelligent Systems · University of Waterloo</p>
+        <p class="boot-copy">Step aboard an Imperial-class Star Destroyer and use its holographic systems to explore my work. Everything here — models, textures and sound — is original and generated in your browser.</p>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading ship systems"><span id="progress-bar"></span></div>
+        <p id="boot-status" class="status" aria-live="polite">Initialising…</p>
+        <div class="boot-actions">
+          <button id="btn-enter" class="btn primary" disabled>Enter the ship</button>
+          <button id="btn-skip" class="btn" disabled>Skip intro</button>
+          <a id="btn-classic" class="btn ghost" href="#classic">Accessible version</a>
+        </div>
+        <div class="boot-opts">
+          <label class="check"><input type="checkbox" id="opt-sound"> Enable sound <span class="muted">(off by default)</span></label>
+          <label class="sel">Graphics <select id="opt-quality" aria-label="Graphics quality"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+        </div>
+        <p id="boot-note" class="muted small"></p>
+        <p class="muted small">Prefer a simple page? <a href="../index.html">Open the original portfolio</a> or the <a href="#classic">accessible text version</a>.</p>
+      </div>
+    </section>
+
+    <!-- in-world HUD -->
+    <div id="hud" hidden>
+      <div id="crosshair" aria-hidden="true"></div>
+      <div id="location" aria-live="polite"></div>
+      <div id="prompt" role="status" aria-live="polite" hidden></div>
+      <div id="toast" role="status" aria-live="polite" hidden></div>
+      <div class="dock tr" role="toolbar" aria-label="Ship controls">
+        <button class="btn icon" id="btn-nav" aria-haspopup="dialog" aria-controls="navmenu" title="Destinations (M)">Navigate <kbd>M</kbd></button>
+        <button class="btn icon" id="btn-sound" aria-pressed="false" title="Toggle sound">Sound: off</button>
+        <button class="btn icon" id="btn-settings" aria-haspopup="dialog" aria-controls="settings" title="Settings">Settings</button>
+        <button class="btn icon" id="btn-help" aria-haspopup="dialog" aria-controls="help" title="Help">Help <kbd>?</kbd></button>
+        <a class="btn icon" id="btn-classic2" href="#classic">Accessible version</a>
+      </div>
+      <div class="dock br" aria-label="Quick access">
+        <button class="btn" id="q-projects">Projects</button>
+        <button class="btn" id="q-resume">Résumé</button>
+        <button class="btn" id="q-home">Return to command</button>
+      </div>
+      <figure id="minimap-wrap" class="bl"><canvas id="minimap" width="300" height="190" aria-label="Ship minimap. Destinations are also listed in the Navigate menu."></canvas><figcaption>SHIP PLAN · click a marker to travel</figcaption></figure>
+      <div id="stick" aria-hidden="true"><i></i></div>
+      <pre id="stats" hidden aria-hidden="true"></pre>
+    </div>
+
+    <!-- destinations -->
+    <div id="navmenu" class="panel" role="dialog" aria-modal="true" aria-labelledby="nav-title" hidden>
+      <h2 id="nav-title">Ship navigation</h2>
+      <p class="muted small">Choose a destination — the camera will walk you there. You can interrupt by moving.</p>
+      <ul id="nav-list" class="nav-list"></ul>
+      <div class="row"><button class="btn" id="nav-close">Close <kbd>Esc</kbd></button></div>
+    </div>
+    <div id="settings" class="panel" role="dialog" aria-modal="true" aria-labelledby="set-title" hidden>
+      <h2 id="set-title">Settings</h2>
+      <label class="sel">Graphics quality <select id="set-quality"><option value="auto">Auto (adaptive)</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+      <label class="range">Look sensitivity <input type="range" id="set-sens" min="0.4" max="2.4" step="0.1" value="1"></label>
+      <label class="check"><input type="checkbox" id="set-bob" checked> Camera head-bob</label>
+      <label class="check"><input type="checkbox" id="set-invert"> Invert vertical look</label>
+      <label class="check"><input type="checkbox" id="set-motion"> Reduce motion (no flicker, rotation or bob)</label>
+      <label class="check"><input type="checkbox" id="set-stats"> Show performance overlay <kbd>`</kbd></label>
+      <label class="check"><input type="checkbox" id="set-sprint"> Sprint toggle (touch / one-handed)</label>
+      <div class="row"><button class="btn" id="set-close">Close <kbd>Esc</kbd></button></div>
+    </div>
+    <div id="help" class="panel" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+      <h2 id="help-title">Controls</h2>
+      <dl class="keys">
+        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows</dt><dd>Move</dd></div>
+        <div><dt>Mouse (click view to capture)</dt><dd>Look around</dd></div>
+        <div><dt><kbd>Shift</kbd></dt><dd>Sprint</dd></div>
+        <div><dt><kbd>E</kbd> / <kbd>Enter</kbd> / click</dt><dd>Use the highlighted hologram or terminal</dd></div>
+        <div><dt><kbd>1</kbd>–<kbd>7</kbd></dt><dd>Open a portfolio section from anywhere</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd>Destinations menu (automatic travel)</dd></div>
+        <div><dt><kbd>H</kbd></dt><dd>Return to the command chamber</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Close panel / release mouse</dd></div>
+        <div><dt>Touch</dt><dd>Left thumb moves, right thumb looks, tap holograms to open</dd></div>
+      </dl>
+      <div class="row"><button class="btn" id="help-close">Close <kbd>Esc</kbd></button></div>
+    </div>
+
+    <!-- holographic reader -->
+    <div id="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+      <div class="reader-frame">
+        <header class="reader-head">
+          <div><p class="eyebrow" id="reader-code"></p><h2 id="reader-title" tabindex="-1"></h2></div>
+          <div class="reader-actions"><button class="btn primary" id="reader-close">Close <kbd>Esc</kbd></button></div>
+        </header>
+        <nav id="reader-tabs" aria-label="Portfolio sections"></nav>
+        <div id="reader-body" class="reader-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conventional, accessible, crawlable portfolio (generated from the same data at build time) -->
+  <main id="classic" inert>
+    
+<header>
+  <p class="meta">Unofficial Star Wars-inspired fan project — <a href="#" data-return-3d>return to the 3D experience</a></p>
+  <h1>Nathaniel Powell</h1>
+  <p class="lead">Software, Simulation &amp; Intelligent Systems · University of Waterloo</p>
+  <nav aria-label="Sections"><ul>
+    <li><a href="#c-about">About</a></li><li><a href="#c-skills">Skills</a></li><li><a href="#c-experience">Experience</a></li><li><a href="#c-projects">Projects</a></li><li><a href="#c-publications">Publications</a></li><li><a href="#c-resume">Résumé</a></li><li><a href="#c-contact">Contact</a></li>
+  </ul></nav>
+</header>
+<section aria-labelledby="c-about"><h2 id="c-about">Personnel Records — About</h2>
+  <p>I’m a student at the University of Waterloo who builds social products, simulations and AI systems. I care about what a system does under real constraints, and I try to show the unfinished parts too.</p><p>Build it, test it, say what happened.</p>
+  <p>Outside software: competitive swimming with Swim Ottawa, climbing and piano.</p>
+  <p><strong>Interests:</strong> Full-stack products · 3D prototypes · Simulation · Applied AI · Evaluation</p>
+</section>
+<section aria-labelledby="c-skills"><h2 id="c-skills">Engineering Systems — Technical skills</h2>
+  <p>Evidence-based: each skill lists the projects whose case studies demonstrate it. No proficiency scores are claimed.</p>
+  <h3>Software engineering</h3><p>Testable systems with explicit limitations and written-down trade-offs.</p><p class="meta">Evidence: Quadmates, TransitOps, TransitOps-M, Staffflow, Kinora. Eight case studies each document tests, snapshots reviewed and known defects.</p><h3>AI &amp; agent engineering</h3><p>Applied AI, evaluation and (from January 2027) enterprise AI-agent engineering.</p><p class="meta">Evidence: Kinora, CognitiveEngine, MergerLab, NeuroSim 2.0. The Infosys InStep AI-agent internship is upcoming; no completed agent work is claimed. No trained NeuroSim policy is claimed.</p><h3>Python &amp; TypeScript</h3><p>Python for simulation, ML and tooling; TypeScript for products and interfaces.</p><p class="meta">Evidence: TransitOps, MergerLab, NeuroSim 2.0, TransitOps-M, Person Detection, Kinora. Python: TransitOps, NeuroSim, TransitOps-M, MergerLab, person detection. TypeScript: Kinora, MergerLab.</p><h3>Full-stack development</h3><p>Client, API and database delivered together.</p><p class="meta">Evidence: Quadmates, Staffflow, Kinora, TransitOps. React/Vite, Express, Next.js, FastAPI and Supabase across live and prototype products.</p><h3>Computational simulation</h3><p>Discrete-event, traffic and physics simulation with reproducible seeds.</p><p class="meta">Evidence: TransitOps, NeuroSim 2.0, TransitOps-M. TransitOps results come from a synthetic corridor, not live transit data.</p><h3>Autonomous systems</h3><p>Control logic, state machines and reinforcement-learning environments, studied in simulation.</p><p class="meta">Evidence: NeuroSim 2.0, TransitOps-M. Simulation only: no hardware control, trained controller or flight validation is claimed.</p><h3>Cybersecurity</h3><p>Security-by-design in product architecture: row-level security, server-side checks, untrusted-input boundaries.</p><p class="meta">Evidence: Kinora, Staffflow, Quadmates. Applied design practice. No penetration-test or independent audit result is claimed.</p><h3>Database architecture</h3><p>Postgres schemas with row-level security, atomic updates and dedicated table sets.</p><p class="meta">Evidence: Kinora, Quadmates, Staffflow. Supabase Postgres. Multi-tenant isolation in Staffflow is not yet validated.</p><h3>Mathematical modeling</h3><p>Physics-based and statistical models, reward design and transparent heuristics.</p><p class="meta">Evidence: NeuroSim 2.0, Quadmates, MergerLab, CognitiveEngine. Backed by an Honours Mathematical Physics degree in progress. Kinora affect modelling is in development.</p>
+</section>
+<section aria-labelledby="c-experience"><h2 id="c-experience">Service Records — Experience</h2>
+  <article><h3>Computer Engineering Intern — AI Agent Engineering — Infosys InStep</h3><p class="meta">January – April 2027 · Bengaluru, India · UPCOMING (not yet started)</p><p>Selected to join the Infosys CTO office, with a planned focus on AI agents and enterprise process automation.</p><ul><li>Upcoming position: no internship work has been completed or is claimed.</li><li>Project responsibilities and outcomes will be updated after the internship begins.</li></ul></article><article><h3>Founder &amp; Developer — Quadmates</h3><p class="meta">2026 – present · Ongoing</p><p>Founded and developed a study-partner matching platform with an early beta user base.</p><ul><li>Full-stack development with React, Node.js, Supabase and JavaScript across authentication, student profiles, matching and messaging.</li><li>Improved message consistency through event reconciliation and atomic PostgreSQL read receipts (résumé reports a 70% latency reduction — an internal estimate).</li><li>Résumé reports 56 successful Vercel production deployments during October–November 2026.</li><li>Implemented first-party analytics, consent-based AI features and server-side request quotas.</li></ul></article><article><h3>Business &amp; Finance Team — UW Orbital</h3><p class="meta">January 2026 – present · University of Waterloo · Ongoing</p><p>Business &amp; Finance Team member at UW Orbital, University of Waterloo, working on budget tracking and sponsor relationships.</p><ul><li>Organized expense information and supported budget tracking in Excel.</li><li>Developing a Python workflow to reduce manual financial-data processing.</li><li>Negotiated external engineering and manufacturing support while coordinating plans with sponsor production schedules.</li></ul></article><article><h3>Honours Mathematical Physics (Co-op) — University of Waterloo</h3><p class="meta">September 2025 – present · Waterloo, Canada · Ongoing</p><p>Undergraduate student in Honours Mathematical Physics, co-operative education stream.</p></article><article><h3>Lifeguard &amp; Swim Instructor — City of Ottawa</h3><p class="meta">2024 – present · Aquatics · Ongoing</p><p>Aquatics lifeguard and swim instructor.</p></article>
+</section>
+<section aria-labelledby="c-projects"><h2 id="c-projects">Research &amp; Development — Projects</h2>
+  <article id="p-kinora"><h3>Kinora</h3><p class="meta">Founder project · Social platform · Private prototype · In development. No public launch.</p><p><em>Life is meant to be experienced, not compared.</em></p>
+    <p>A casual social place you can pick up in a minute. Make your Kin, an original, customisable avatar, meet someone, and do something together: a game, a hangout or just a chat. Friends, a date or just something to do.</p><p>Kinora reimagines digital social interaction around shared experiences rather than passive scrolling, without swipes, popularity scores or endless feeds.</p>
+    <h4>Architecture</h4><ol><li><strong>Perceive:</strong> Interpret conversational signals and uncertainty</li><li><strong>Decide:</strong> Character state, values and behavioural choices</li><li><strong>Express:</strong> Language, voice and animation</li></ol><p>Conceptual architecture, not a performance benchmark.</p><p>Built with Next.js, TypeScript, Supabase and React Three Fiber.</p>
+    <h4>Engineering challenges</h4><ul><li>18+ only, with no attractiveness or popularity scoring.</li><li>AI practice characters are always labelled as AI, never companions.</li><li>Safety built in: block and report tools, with report limits enforced in the database.</li><li>Private by default: every table is protected by row-level security.</li></ul>
+    <h4>Verified results</h4><dl><dt>Working today</dt><dd>Accounts, 18+ confirmation, the Kin builder and profiles</dd><dt>Building next</dt><dd>Shared places, mini-games, AI practice and meeting other people</dd></dl><p>No public launch, adoption figures or validated performance claims are presented.</p>
+    <h4>Limitations</h4><ul><li>Nothing is publicly launched.</li><li>The trailer is &quot;coming soon&quot;. The illustration on the case-study page is concept art, not a gameplay screenshot.</li></ul>
+    <p class="stack">Next.js · TypeScript · Supabase · React Three Fiber</p>
+    <figure><img src="../assets/project-media/kinora.jpg" alt="Capture of the running Kinora prototype" loading="lazy" width="640"><figcaption class="meta">Captured from the running prototype (local build).</figcaption></figure>
+    <p><a href="../projects/kinora.html">Kinora case study</a></p></article><article id="p-cognitive-engine"><h3>CognitiveEngine</h3><p class="meta">Research &amp; development · Character cognition · In development · private · part of Kinora</p><p><em>The cognition layer behind Kinora’s characters.</em></p>
+    <p>An independently developed cognitive engine combines mathematical affect modelling, probabilistic appraisal, personality, values and behavioural selection with language and voice generation.</p><p>This module intentionally shows only what has already been approved for public display on the Kinora case study.</p>
+    <h4>Architecture</h4><ol><li><strong>Perceive:</strong> Interpret conversational signals and uncertainty</li><li><strong>Decide:</strong> Character state, values and behavioural choices</li><li><strong>Express:</strong> Language, voice and animation</li></ol><p>Conceptual architecture, not a performance benchmark.</p><p>The experimental Python and neural-computation direction is under development.</p>
+    <h4>Engineering challenges</h4><ul><li>Improve conversational realism, independent character behaviour and voice integration, followed by private user evaluation.</li></ul>
+    <h4>Verified results</h4><p>No benchmarks, accuracy figures or user-study results are published, so none are shown.</p>
+    <h4>Limitations</h4><ul><li>Specialized neural perception and real-time acoustic interpretation are planned, not validated product capabilities.</li><li>No source code, repository or demonstration is public.</li></ul>
+    <p class="stack">Python (experimental) · Neural computation (experimental)</p>
+    
+    <p><a href="../projects/kinora.html">Kinora case study</a></p></article><article id="p-quadmates"><h3>Quadmates</h3><p class="meta">Full-stack product · Founder project · Live app · founder project</p><p><em>From a list of students to an accepted study request and a conversation.</em></p>
+    <p>Find a study partner and make a plan to meet. Matches come with reasons: shared courses, overlapping hours and study styles, not a bare score.</p><p>Quadmates brings discovery, requests, messaging, groups and session coordination into one product.</p>
+    <h4>Architecture</h4><ol><li><strong>Discover:</strong> Courses · availability · style</li><li><strong>Connect:</strong> Request → acceptance</li><li><strong>Coordinate:</strong> Messages · study sessions</li></ol><p>React client handles discovery and conversation state; Express routes check membership and persist messages; Supabase provides authentication, Postgres, storage and broadcast events.</p><p>The message route stores a message before broadcasting it. The chat UI merges responses and broadcast events by message ID to avoid duplicates. Typing notifications are throttled to roughly one update per 1.8 seconds.</p>
+    <h4>Engineering challenges</h4><ul><li>Make recommendations explainable: the compatibility function returns a score alongside shared courses, overlapping minutes and shared study styles.</li><li>Keep the write path separate from delivery; failed sends retain the draft and expose a retry action.</li></ul>
+    <h4>Verified results</h4><dl><dt>Course overlap</dt><dd>up to 50 points (saturates at 3 shared courses)</dd><dt>Availability</dt><dd>up to 35 points (saturates at 10 shared hours)</dd><dt>Study style</dt><dd>up to 15 points (saturates at 2 shared styles)</dd><dt>Worked example</dt><dd>2 courses + 5 h + 1 style → round(33.33 + 17.5 + 7.5) = 58/100 (illustration, not a user result)</dd></dl><p>No adoption, retention, latency or security-audit result is claimed in the case study.</p>
+    <h4>Limitations</h4><ul><li>Fixed ranking weights are not calibrated against completed study sessions.</li><li>Pairwise availability overlap can double-count overlapping entries.</li><li>Message persistence and broadcast delivery are separate operations, so reconnect recovery needs end-to-end verification.</li><li>Route-level checks alone do not establish the security of realtime subscriptions.</li></ul>
+    <p class="stack">React 18 · Vite · Express · Supabase · Postgres</p>
+    <figure><img src="../assets/project-media/quadmates.jpg" alt="Public Quadmates entry page" loading="lazy" width="640"><figcaption class="meta">Public entry page; no authenticated profiles or conversations.</figcaption></figure><figure><img src="../assets/project-media/quadmates-diagram.svg" alt="Quadmates product workflow diagram" loading="lazy" width="640"><figcaption class="meta">Product workflow derived from the reviewed routes and compatibility function. Architecture illustration, not an app screenshot.</figcaption></figure>
+    <p><a href="https://quadmates.ca" target="_blank" rel="noopener noreferrer">Open Quadmates <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> · <a href="../projects/quadmates.html">Case study</a></p></article><article id="p-transitops"><h3>TransitOps</h3><p class="meta">Simulation · Comparative evaluation · Simulation prototype · live demo</p><p><em>A testbed that makes dispatch decisions visible, and their consequences measurable.</em></p>
+    <p>A transit-operations simulator for testing how dispatch decisions affect passengers across a four-stop synthetic corridor.</p><p>A locally sensible rule, such as sending an extra bus toward anticipated demand, can still worsen service elsewhere.</p>
+    <h4>Architecture</h4><ol><li><strong>Scenario:</strong> Seed 17 · 60 simulated minutes · synthetic demand</li><li><strong>Controller:</strong> Baseline vs adaptive dispatch + signal priority</li><li><strong>Evaluate:</strong> Metrics, event logs and timeline traced to decisions</li></ol><p>FastAPI exposes the API; Next.js presents the interface. A Python corridor model advances queues, vehicles and dispatch in minute steps.</p><p>A separate SUMO / TraCI path steps microscopic traffic and applies signal-priority actions (70 m approach threshold, 15-second cooldown per signal). The two are distinct models, not interchangeable evidence.</p>
+    <h4>Engineering challenges</h4><ul><li>Compare policies under identical scenarios so a result traces back to operating decisions.</li><li>Read average wait alongside the queue remaining at the end, so a policy cannot look good because hard-to-serve passengers never boarded.</li></ul>
+    <h4>Measured results (corridor engine, seed 17, 60 min)</h4><dl><dt>Average wait (boarded)</dt><dd>Baseline 9.92 min · Adaptive 11.63 min</dd><dt>Passengers boarded</dt><dd>Baseline 476 · Adaptive 451</dd><dt>Left waiting</dt><dd>Baseline 21 · Adaptive 46</dd><dt>Maximum queue</dt><dd>Baseline 71 · Adaptive 117</dd><dt>Signal-priority requests</dt><dd>Baseline 0 · Adaptive 5</dd></dl><p>Negative result kept: the adaptive case increased average wait by 1.70 minutes and left 25 more passengers waiting. More interventions did not produce better service in this scenario.</p>
+    <h4>Limitations</h4><ul><li>Synthetic demand and simplified travel times; not calibrated to an operating transit agency.</li><li>One scenario does not establish performance across a network.</li><li>The result table comes from the corridor engine, not the SUMO path.</li></ul>
+    <p class="stack">Python · FastAPI · Next.js · SUMO / TraCI</p>
+    <figure><img src="../assets/project-media/transitops.jpg" alt="Public TransitOps simulator interface" loading="lazy" width="640"><figcaption class="meta">Public TransitOps simulator UI; not an operating transit-agency feed.</figcaption></figure><figure><img src="../assets/project-media/transitops-diagram.svg" alt="TransitOps architecture diagram" loading="lazy" width="640"><figcaption class="meta">Source-derived architecture illustration.</figcaption></figure>
+    <p><a href="https://transitops-phi.vercel.app/" target="_blank" rel="noopener noreferrer">Open the app <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/Tophacks/TransitOps" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> · <a href="../projects/transitops.html">Case study</a></p></article><article id="p-mergerlab"><h3>MergerLab</h3><p class="meta">Research · Evaluation · Research prototype · private repository</p><p><em>Could AI-assisted analysis have flagged Adobe’s proposed $20B Figma deal as unusually risky?</em></p>
+    <p>A deal screen is only useful if it can be separated from hindsight. MergerLab asks what could have been known on the announcement date (15 September 2022), and records when the evidence is too thin to support a decision.</p>
+    <h4>Architecture</h4><ol><li><strong>Evidence:</strong> SEC filing index → screened transaction roster</li><li><strong>Evaluate:</strong> Chronological Python evaluation with dated payment evidence and a public resolution ledger</li><li><strong>Present:</strong> Forecast CSV and research JSON → React + TypeScript case study</li></ol><p>Both models, a historical base rate and an L2 logistic regression, abstain until the training set holds five observations per class. A flag requires ten earlier out-of-sample forecasts with public outcomes.</p><p>For each forecast date, both the deal announcement and the first public evidence of its resolution must strictly precede that date.</p>
+    <h4>Engineering challenges</h4><ul><li>Separate the screen from hindsight: use only what was knowable on announcement day.</li><li>Treat abstention as a legitimate, recorded result.</li></ul>
+    <h4>Cycle 2 results as reported in the project README</h4><dl><dt>Decision</dt><dd>Indeterminate — insufficient eligible historical data</dd><dt>Announcement-day cohort</dt><dd>5 completed transactions · 0 abandonments · 0 eligible historical forecasts</dd><dt>Verified payment evidence</dt><dd>5 of 5 comparison deals, plus the flagship</dd><dt>Paired probability forecasts</dt><dd>0 of 5 comparison deals</dd><dt>Threshold decisions</dt><dd>0 of 5 comparison deals</dd><dt>Incremental predictive performance from AI</dt><dd>Unestimable</dd><dt>Separate extraction demonstration</dt><dd>SmolLM2 matched 5/6, identical to always predicting cash</dd></dl><p>The model issued neither a probability nor a flag. Abstaining is a result.</p>
+    <h4>Limitations</h4><ul><li>A single quarter of tender offers misses private targets and negotiated mergers structured without tender offers.</li><li>Every comparison offer used cash, so the frame lacks variation for Adobe’s mixed consideration.</li><li>Modern language models may recognise the flagship.</li><li>The isolated extractor saw only curated fragments, an easier task than reading full filings.</li></ul>
+    <p class="stack">Python · scikit-learn · React · TypeScript</p>
+    <figure><img src="../assets/project-media/mergerlab.webp" alt="MergerLab case study screen showing the Adobe–Figma historical cutoff and the model’s decision" loading="lazy" width="640"><figcaption class="meta">Capture of the case-study interface, running locally from a committed research snapshot. Public SEC-sourced evidence only.</figcaption></figure>
+    <p><a href="../projects/mergerlab.html">Case study</a></p></article><article id="p-neurosim"><h3>NeuroSim 2.0</h3><p class="meta">Reinforcement learning · Experimental · Research experiment · manual mission control only</p><p><em>A custom two-dimensional landing environment with training and evaluation tools.</em></p>
+    <p>A landing-environment experiment connecting state, control actions, reward design and outcome-based evaluation. A landing controller must manage position, speed, attitude and fuel together.</p><p>Gymnasium defines the environment interface; Stable-Baselines3 supplies PPO. This project does not implement PPO from scratch.</p>
+    <h4>Architecture</h4><ol><li><strong>Observe:</strong> Position · velocity · attitude · fuel</li><li><strong>Act:</strong> Policy → declared controls (throttle, gimbal, RCS)</li><li><strong>Evaluate:</strong> Success · crash · timeout</li></ol><p>Eight normalized observations and three declared actions. Reward is not the success criterion: touchdown success separately requires bounded position error, speeds, tilt and angular rate.</p><p>The evaluator defaults to 100 deterministic-policy episodes starting at seed 10000 and writes per-episode CSV plus summary JSON.</p>
+    <h4>Engineering challenges</h4><ul><li>A training reward summarizes objectives but can conceal undesirable behaviour, so evaluation records outcomes rather than relying on reward.</li></ul>
+    <h4>Current result · implementation incomplete</h4><dl><dt>Environment</dt><dd>Does not parse in the reviewed snapshot: literal backslash-n in the info dictionary (line 114)</dd><dt>RCS</dt><dd>Penalized and recorded, but does not enter the dynamics</dd><dt>Trained policy</dt><dd>No checkpoint or evaluation output committed</dd></dl><p>A landing-success percentage cannot be substantiated from this repository, so none is claimed.</p>
+    <h4>Limitations</h4><ul><li>The browser mission control is a manual port of the intended equations, not a trained AI policy or validated flight controller.</li><li>Seeded randomness in the browser is deterministic but not byte-for-byte NumPy seed parity.</li><li>Physics are intentionally simplified; this is software experimentation, not validated flight control.</li></ul>
+    <p class="stack">Python · Gymnasium · Stable-Baselines3 PPO · JavaScript port</p>
+    <figure><img src="../assets/project-media/neurosim-diagram.svg" alt="NeuroSim observe, act, evaluate diagram" loading="lazy" width="640"><figcaption class="meta">Source-grounded simulation architecture. No trained-policy success is implied.</figcaption></figure>
+    <p><a href="../neurosim-mission.html">Mission control (manual)</a> · <a href="https://github.com/Tophacks/NeuroSim-2.0" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> · <a href="../projects/neurosim.html">Case study</a></p></article><article id="p-staffflow"><h3>Staffflow</h3><p class="meta">Product engineering · Internal people operations · Internal product · active prototype</p><p><em>From a founder’s staffing spreadsheet to a coordinated team workspace.</em></p>
+    <p>A team workspace built for Quadmates: hiring, assessments, onboarding and time tracking, in a role-aware application rather than disconnected tools.</p>
+    <h4>Architecture</h4><ol><li><strong>Apply:</strong> Role listings · work samples</li><li><strong>Evaluate:</strong> Screening · assessment · review</li><li><strong>Operate:</strong> Hours · shifts · check-ins</li></ol><p>React frontend with routes for applicants, candidates, employees and managers; an Express API enforces access controls over Supabase Postgres and private document storage.</p><p>Code-reading questions are scored deterministically on the server; work samples remain subject to human review. Submitted code is stored as text and never executed by the API.</p>
+    <h4>Engineering challenges</h4><ul><li>Make status actionable: unavailable API data is not silently represented as zero work.</li><li>Assessment automation with an explicit boundary: automated scoring must not substitute for human review.</li></ul>
+    <h4>Verified results</h4><p>Production operating metrics and independent penetration-test results are not claimed.</p>
+    <h4>Limitations</h4><ul><li>Multi-tenant isolation has not been validated; Staffflow is configured as one organization workspace.</li><li>Not a payroll-processing engine.</li><li>Scheduling overlap prevention requires concurrent-write testing.</li><li>A production coding-execution product would require a separately isolated judge.</li></ul>
+    <p class="stack">React · Express API · Supabase Postgres · Resend · RBAC · Vercel</p>
+    <figure><img src="../assets/project-media/staffflow.jpg" alt="Public Staffflow entry page" loading="lazy" width="640"><figcaption class="meta">Public entry page; no private employee or applicant records.</figcaption></figure><figure><img src="../assets/project-media/staffflow-diagram.svg" alt="Staffflow workflow diagram" loading="lazy" width="640"><figcaption class="meta">Implementation-derived workflow; schematic, not an app screenshot.</figcaption></figure>
+    <p><a href="https://staff-management-app-da8r.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Staffflow <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> · <a href="../projects/staffflow.html">Case study</a></p></article><article id="p-transitops-m"><h3>TransitOps-M</h3><p class="meta">Fleet state machine · Physical design constraints · Software prototype · CAD concept</p><p><em>Miniature buses reserving bays, confirming docking and recovering from faults, before any hardware.</em></p>
+    <p>A miniature fleet concept (HO 1:87) with software rules for reserving a depot bay, confirming arrival and recovering from a stop. A command to return to a depot is not evidence that a vehicle has arrived.</p>
+    <h4>Architecture</h4><ol><li><strong>Request:</strong> Check availability, reserve the automated bay, mark returning</li><li><strong>Confirm:</strong> Require matching reservation and clear interlock, then assign occupancy</li><li><strong>Dispatch:</strong> Verify occupancy and release the bay</li></ol><p>The dispatcher is independent of motors, sensors and charging; a caller injects mock docking confirmation.</p><p>An emergency stop faults moving vehicles and clears reservations. Clearing the interlock does not resume motion: a faulted bus must be reset deliberately.</p>
+    <h4>Engineering challenges</h4><ul><li>Reservation and occupancy are separate state.</li><li>The CAD Depot B study (two active lanes, three staging slots, 280 × 280 mm) does not yet match the dispatcher’s one automated bay and two static bays.</li></ul>
+    <h4>Verification</h4><dl><dt>Existing tests</dt><dd>8 passed locally (python -m unittest discover -s tests -v)</dd></dl><p>These checks establish modeled behavior, not physical safety.</p>
+    <h4>Limitations</h4><ul><li>No real motor or charging control; not fabrication-ready.</li><li>Software and CAD capacities are not yet aligned; swept paths and the selected chassis need validation.</li></ul>
+    <p class="stack">Python dataclasses · State machine · FastAPI dashboard · FreeCAD macros</p>
+    <figure><img src="../assets/project-media/transitops-m.jpg" alt="Public TransitOps-M project website" loading="lazy" width="640"><figcaption class="meta">Public project website, not footage of physical vehicles.</figcaption></figure><figure><img src="../assets/depot-b-preview.svg" alt="Depot B CAD concept preview" loading="lazy" width="640"><figcaption class="meta">Preliminary CAD layout illustration; physical hardware and clearances remain unvalidated.</figcaption></figure>
+    <p><a href="../full/transitops-m.html">Original simulator (browser-only)</a> · <a href="https://github.com/Tophacks/TransitOps-M" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> · <a href="../projects/transitops-m.html">Case study</a></p></article><article id="p-vision"><h3>Person Detection</h3><p class="meta">Earlier perception project · Desktop prototype · Earlier desktop prototype · browser adaptation available</p><p><em>A camera-to-interface pipeline built around OpenCV’s pretrained HOG + SVM person detector.</em></p>
+    <p>Camera acquisition and person detection proceed at different rates; this prototype separates capture and processing into worker threads, with a bounded queue and frame skipping.</p>
+    <h4>Architecture</h4><ol><li><strong>Capture:</strong> Camera → queue of up to 5 frames</li><li><strong>Detect:</strong> Every third frame · HOG + SVM</li><li><strong>Display:</strong> Bounding boxes · audio alert</li></ol><p>The browser adaptation uses TensorFlow.js COCO-SSD (a different pretrained detector), opt-in webcam or image upload, all on-device.</p>
+    <h4>Engineering challenges</h4><ul><li>A speed–coverage trade-off: skipping frames and resizing reduce work but can miss brief appearances and small people.</li></ul>
+    <h4>Verified results</h4><p>The repository contains no measured frame rate, latency benchmark or detection-accuracy evaluation.</p>
+    <h4>Limitations</h4><ul><li>Uses a pretrained detector; it is not a custom-trained vision model.</li><li>The desktop version needs Tkinter/OpenCV and a Windows-specific alert; it cannot run on a static site.</li></ul>
+    <p class="stack">Python · OpenCV · Tkinter · Producer / consumer queue · TensorFlow.js (browser version)</p>
+    <figure><img src="../assets/project-media/vision-diagram.svg" alt="Camera to detector processing diagram" loading="lazy" width="640"><figcaption class="meta">Source-grounded processing diagram. No real camera footage is shown.</figcaption></figure>
+    <p><a href="../vision-app.html">Try the browser detector</a> · <a href="https://github.com/Tophacks/Real-Time-Person-Detection" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> · <a href="../projects/vision.html">Case study</a></p></article>
+</section>
+<section aria-labelledby="c-publications"><h2 id="c-publications">Research Archives — Publications</h2>
+  <ul><li><a href="https://n23224.substack.com/p/beyond-large-language-models-rethinking" target="_blank" rel="noopener noreferrer">Beyond Large Language Models: Rethinking… <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> — <span class="meta">Article · Substack.</span> Published article on social intelligence, featured on the homepage. Title shortened from the article URL; open the article for the full title.</li><li><a href="../projects/mergerlab.html">MergerLab case study</a> — <span class="meta">Research case study.</span> A chronological evaluation of AI-assisted merger-risk screening; the model abstained (“indeterminate”) and that is recorded as the result.</li><li><a href="../projects/transitops.html">TransitOps case study</a> — <span class="meta">Engineering case study.</span> Baseline vs adaptive dispatch on a synthetic corridor; the adaptive policy did worse, and that is the finding.</li><li><a href="../engineering.html">Engineering notebook</a> — <span class="meta">Case-study index.</span> Evidence-led index of every project case study, with source snapshots and limitations.</li></ul>
+  <p><strong>Research interests:</strong> Social intelligence in AI systems; Evaluation under uncertainty, including when a model should abstain; Simulation and reproducible experiments; Reinforcement learning and control; Character cognition and affect modelling.</p>
+</section>
+<section aria-labelledby="c-resume"><h2 id="c-resume">Personnel Archive — Résumé</h2>
+  <ul><li><a href="../Software_Technical_resume-4.pdf">AI &amp; Software Engineering (PDF)</a> — Featured · updated November 2026. Achievement-focused engineering résumé including the upcoming Infosys InStep internship.</li><li><a href="../Software_Technical_resume-3.pdf">Software Engineering (PDF)</a> — Full-stack development, automation, computer vision and simulation.</li><li><a href="../Nate_s_resume-1.pdf">Business / General (PDF)</a> — Entrepreneurship, product decisions, stakeholder communication and analytical problem-solving.</li><li><a href="../Finance_Risk_resume.pdf">Finance &amp; Risk (PDF)</a> — Budget tracking, financial-data organization, Python automation and process improvement.</li></ul>
+</section>
+<section aria-labelledby="c-contact"><h2 id="c-contact">Communications — Contact</h2>
+  <ul><li>Email: <a href="mailto:n2powell@uwaterloo.ca">n2powell@uwaterloo.ca</a></li><li>GitHub: <a href="https://github.com/Tophacks" target="_blank" rel="noopener noreferrer">github.com/Tophacks <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li><li>Article: <a href="https://n23224.substack.com/p/beyond-large-language-models-rethinking" target="_blank" rel="noopener noreferrer">Social intelligence (Substack) <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li><li>Quadmates: <a href="https://quadmates.ca" target="_blank" rel="noopener noreferrer">quadmates.ca <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="../index.html">Original portfolio website</a></li></ul>
+</section>
+<p class="meta">Unofficial Star Wars-inspired fan project. Not affiliated with, endorsed by or sponsored by Lucasfilm or Disney. All 3D assets, textures and sounds are original and procedurally generated.</p>
+  </main>
+
+  <footer id="notice" role="contentinfo">Unofficial Star Wars-inspired fan project. Not affiliated with, endorsed by or sponsored by Lucasfilm or Disney. All assets are original.</footer>
+</body>
+</html>

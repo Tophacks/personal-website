@@ -1,0 +1,4 @@
+node_modules/
+starship/test-results/
+starship/playwright-report/
+.DS_Store

@@ -100,3 +100,8 @@ The homepage now leads with two project launch experiences: the deployed Transit
 - `source/transitops-m-dashboard-original.html` is a verbatim copy of `Tophacks/TransitOps-M/transitops_m/dashboard.html` as retrieved on October 27, 2026. It provides a readable source-of-truth snapshot. The actual project repository remains authoritative for updates.
 - `full/transitops-m.html` is refreshed from that original file; its only runtime changes force the existing built-in offline engine and replace the status text. The original dashboard's buttons and offline simulation code are reused; the Python API is **not** hosted on the portfolio. The forced offline mode also prevents accidentally connecting to any unrelated `/api/state` endpoint under the portfolio domain.
 - NeuroSim's Python Gymnasium environment cannot execute directly in static HTML. The existing `neurosim-mission.html` runs the previously translated JS equations, **not** the exact Python interpreter/environment or trained PPO weights. Moving that to exact Python execution would require a separately tested Python backend or WebAssembly package.
+
+## Star Destroyer experience (`/ship/`, in validation)
+
+An unofficial, Star Wars-inspired, real-time 3D version of this portfolio lives in [`starship/`](starship/README.md) (Vite + TypeScript + Three.js) and builds to `ship/`. It is **additive**: nothing above changed, and no page links to it yet. See [`starship/docs/`](starship/docs/PLAN.md) for the plan, architecture, asset provenance, performance, testing and deployment notes. A conventional accessible version of the same content is available at `/ship/?mode=classic`.
+
