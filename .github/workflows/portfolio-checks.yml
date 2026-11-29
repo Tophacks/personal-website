@@ -37,3 +37,41 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Exercise the project launcher and mission control
         run: node scripts/smoke-demos.mjs
+
+  starship:
+    name: Star Destroyer experience (starship/)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: starship
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: starship/package-lock.json
+      - run: npm ci
+      - name: Type-check and unit tests
+        run: npm run typecheck && npm test
+      - name: Build and verify the committed ship/ bundle is up to date
+        run: |
+          npm run build
+          git diff --exit-code -- ../ship || (echo "ship/ is stale: run 'npm run build' in starship/ and commit the result" && exit 1)
+      - name: Asset provenance and licence audit
+        run: npm run audit:assets
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end tests (software WebGL)
+        run: npx playwright test
+      - name: Upload screenshots and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: starship-e2e
+          path: |
+            starship/test-results
+            starship/docs/test-results
+            starship/docs/screenshots
+

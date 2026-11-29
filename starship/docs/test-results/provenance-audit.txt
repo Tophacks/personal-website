@@ -1,0 +1,24 @@
+
+> starship-portfolio@1.0.0 audit:assets
+> node scripts/verify-provenance.mjs
+
+1. Shipped bundle contains only HTML/JS/CSS (no images, models, audio or fonts)
+  ✓ ship/: 6 files, all code
+2. No binary assets or 3D/audio files in the source tree
+  ✓ src/: 39 files, 0 binary assets
+3. No third-party network origins in code (all assets are generated locally)
+  ✓ hosts referenced: personal-website-ten-lyart.vercel.app, quadmates.ca, transitops-phi.vercel.app, github.com, staff-management-app-da8r.vercel.app, n23224.substack.com, schema.org
+4. Fonts are reused from the existing site (SIL OFL) and exist
+  ✓ space-grotesk-latin-500-normal.woff2
+  ✓ space-grotesk-latin-700-normal.woff2
+  ✓ ibm-plex-mono-latin-500-normal.woff2
+  ✓ dm-sans-latin-400-normal.woff2
+  ✓ dm-sans-latin-500-normal.woff2
+5. Production dependency licences
+  ✓ three@0.170.0 — MIT
+   dev-only licences (not shipped): {"MPL-2.0":2,"not-installed (optional platform binary)":51,"MIT":40,"Apache-2.0":5,"BSD-3-Clause":2,"ISC":1}
+6. Bundle does not embed names of commercial game assets
+  ✓ no model file references
+  ✓ no commercial-game asset names in source
+
+All provenance checks passed.

@@ -1,0 +1,67 @@
+
+Running 35 tests using 1 worker
+
+  ✓   1 e2e/accessibility.spec.ts:7:3 › accessible fallback, reduced motion, no-WebGL, mobile › classic portfolio: full content, valid landmarks, JSON-LD, passes axe (1.5s)
+  ✓   2 e2e/accessibility.spec.ts:20:3 › accessible fallback, reduced motion, no-WebGL, mobile › server HTML contains the content without running JavaScript (search-engine readable) (22ms)
+  ✓   3 e2e/accessibility.spec.ts:25:3 › accessible fallback, reduced motion, no-WebGL, mobile › skip link / Accessible version button switch to the classic portfolio from the 3D start screen (32.0s)
+  ✓   4 e2e/accessibility.spec.ts:30:3 › accessible fallback, reduced motion, no-WebGL, mobile › 3D start screen and HUD pass axe (WCAG 2.1 AA) (1.1m)
+  ✓   5 e2e/accessibility.spec.ts:40:3 › accessible fallback, reduced motion, no-WebGL, mobile › full keyboard-only journey: menu → destination → section, no mouse (43.1s)
+  ✓   6 e2e/accessibility.spec.ts:50:5 › accessible fallback, reduced motion, no-WebGL, mobile › reduced motion › skips the cinematic by default and disables flicker/rotation/bob/animations (41.7s)
+  ✓   7 e2e/accessibility.spec.ts:60:3 › accessible fallback, reduced motion, no-WebGL, mobile › no-WebGL browsers get the full classic portfolio with an explanation (236ms)
+  ✓   8 e2e/accessibility.spec.ts:67:3 › accessible fallback, reduced motion, no-WebGL, mobile › a renderer failure after capability detection also degrades to the classic portfolio (221ms)
+  ✓   9 e2e/accessibility.spec.ts:76:5 › accessible fallback, reduced motion, no-WebGL, mobile › mobile (touch) › touch layout: no horizontal overflow, joystick, tap-to-open, reader scrolls (34.0s)
+  ✓  10 e2e/accessibility.spec.ts:89:5 › accessible fallback, reduced motion, no-WebGL, mobile › mobile (touch) › virtual joystick moves the visitor (23.9s)
+  ✓  11 e2e/accessibility.spec.ts:99:1 › the original portfolio is untouched and still served (35ms)
+  ✓  12 e2e/experience.spec.ts:5:3 › 3D experience — boot, rendering and intro › boots without errors, shows the start screen, discloses fan-project status (33.7s)
+  ✓  13 e2e/experience.spec.ts:15:3 › 3D experience — boot, rendering and intro › cinematic frames render real, non-blank, distinct images (space → hull → interior → hologram) (36.7s)
+  ✓  14 e2e/experience.spec.ts:31:3 › 3D experience — boot, rendering and intro › full real-time intro plays to the end, opens the blast doors and hands control to the visitor (2.0m)
+  ✓  15 e2e/experience.spec.ts:46:3 › 3D experience — boot, rendering and intro › skip intro works from the start screen, the button and Esc (1.8m)
+  ✓  16 e2e/experience.spec.ts:54:3 › 3D experience — boot, rendering and intro › command chamber shows the hologram, section ring, crosshair and minimap (47.4s)
+  ✓  17 e2e/experience.spec.ts:64:3 › 3D experience — boot, rendering and intro › all decks lazy-load as separate chunks and render (58.8s)
+  ✓  18 e2e/navigation.spec.ts:7:3 › manual navigation › WASD moves relative to view; Shift sprints; mouse look turns the camera (51.7s)
+  ✘  19 e2e/navigation.spec.ts:23:3 › manual navigation › walls stop the visitor and the camera never clips through them (58.9s)
+  ✓  20 e2e/navigation.spec.ts:38:3 › manual navigation › the command table and columns are solid (40.5s)
+  ✓  21 e2e/navigation.spec.ts:45:3 › manual navigation › doors open by proximity and the visitor can walk through them to the corridor (49.4s)
+  ✓  22 e2e/navigation.spec.ts:58:3 › manual navigation › crosshair prompt appears near holograms, and E opens the section (53.0s)
+  ✓  23 e2e/navigation.spec.ts:68:3 › assisted navigation › destinations menu is keyboard operable and returns focus; Return to command works (39.2s)
+  ✓  24 e2e/navigation.spec.ts:75:3 › assisted navigation › travel to every destination along the planned path, then back to command (5.6m)
+  ✓  25 e2e/navigation.spec.ts:90:3 › assisted navigation › manual input cancels assisted travel; minimap click travels (59.2s)
+  ✓  26 e2e/portfolio.spec.ts:7:3 › holographic portfolio interface › keys 1–7 open every section; Esc closes and restores focus (43.8s)
+  ✓  27 e2e/portfolio.spec.ts:14:3 › holographic portfolio interface › every section is reachable by clicking the hologram tiles in the 3D view (39.8s)
+  ✓  28 e2e/portfolio.spec.ts:26:3 › holographic portfolio interface › Personnel Records — education, interests and current positions (36.8s)
+  ✓  29 e2e/portfolio.spec.ts:32:3 › holographic portfolio interface › Engineering Systems — nine skills with evidence; selecting a skill shows its evidence and honest scope note (37.4s)
+  ✓  30 e2e/portfolio.spec.ts:41:3 › holographic portfolio interface › Service Records — chronological timeline distinguishes upcoming from ongoing; nothing is labelled completed (36.4s)
+  ✓  31 e2e/portfolio.spec.ts:49:3 › holographic portfolio interface › Research & Development — nine modules, each with all seven tabs (49.1s)
+  ✓  32 e2e/portfolio.spec.ts:71:3 › holographic portfolio interface › CognitiveEngine shows only public information; MergerLab keeps "Indeterminate"; no private GitHub links anywhere (37.9s)
+  ✓  33 e2e/portfolio.spec.ts:80:3 › holographic portfolio interface › Résumé — four PDFs reachable; Contact — verified links only (37.0s)
+  ✓  34 e2e/portfolio.spec.ts:91:3 › holographic portfolio interface › deep links open sections (#/projects/mergerlab) and reflect state in the URL (5.2s)
+  ✓  35 e2e/portfolio.spec.ts:97:3 › holographic portfolio interface › reader: focus is trapped, labelled dialog, and passes axe (WCAG 2.1 AA) (39.5s)
+
+
+  1) e2e/navigation.spec.ts:23:3 › manual navigation › walls stop the visitor and the camera never clips through them 
+
+    Error: west wall
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > -29.3
+    Received:   -32.27708675731925
+
+      28 |       await page.keyboard.down('Shift'); await page.keyboard.down('KeyW'); await page.waitForTimeout(6500); await page.keyboard.up('KeyW'); await page.keyboard.up('Shift');
+      29 |       const p = await ship(page, s => s.player()); const b = BOUNDS.chamber;
+    > 30 |       expect(p.x, name).toBeGreaterThan(b.x0 + 0.3 + 0.4); expect(p.x, name).toBeLessThan(b.x1 - 0.3 - 0.4);
+         |                         ^
+      31 |       expect(p.z, name).toBeGreaterThan(b.z0 + 0.3 + 0.4); expect(p.z, name).toBeLessThan(b.z1 - 0.3 - 0.4);
+      32 |       // camera and player sampled in ONE evaluation (the player may still be decelerating between two calls)
+      33 |       const gap = await ship(page, s => Math.hypot(s.app.camera.position.x - s.app.player.x, s.app.camera.position.z - s.app.player.z));
+        at /home/user/personal-website/starship/e2e/navigation.spec.ts:30:25
+
+    Error Context: test-results/navigation-manual-navigati-31c8e-ra-never-clips-through-them/error-context.md
+
+  Slow test file: e2e/experience.spec.ts (6.7m)
+  Slow test file: e2e/portfolio.spec.ts (6.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    e2e/navigation.spec.ts:23:3 › manual navigation › walls stop the visitor and the camera never clips through them 
+  34 passed (28.4m)
+EXIT 1
