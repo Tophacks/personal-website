@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafae8">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Nate Powell builds social products, simulations and AI systems. Featured: Kinora, a social platform built around shared experiences. Also Quadmates, TransitOps and MergerLab.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hey, I’m Nate Powell — products, simulation & AI">
@@ -28,7 +28,7 @@
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Nate Powell, homepage">NP<span aria-hidden="true"></span></a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="#projects">Projects</a><a href="#range">Range</a><a href="#about">About</a><a href="resumes.html">Résumé</a>
+        <a href="#top">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#academics">Academics</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
       </nav>
       <a class="pill pill-dark pill-sm" href="#contact">Get in touch</a>
     </div>
@@ -39,8 +39,8 @@
       <div class="wrap">
         <div>
           <p class="eyebrow">University of Waterloo · Software &amp; AI</p>
-          <h1 id="heroTitle"><span class="hey">Hey,</span><span class="name">I’m <mark>Nate Powell.</mark></span></h1>
-          <p class="hero-sub">I build <b>social products, simulations and AI systems</b>, from a flexible social platform built on shared experiences to a model that tells you when it shouldn’t guess.</p>
+          <h1 id="heroTitle"><span class="hey">Welcome to my portfolio</span><span class="name">Nate Powell</span></h1>
+          <p class="hero-sub">University of Waterloo student and developer working across <b>software engineering, applied AI and computational simulation.</b> I build systems, evaluate their behavior and document the results.</p>
           <div class="cta-row">
             <a class="pill pill-dark" href="#projects">See my projects <span aria-hidden="true">↓</span></a>
             <a class="pill pill-lime" href="projects/kinora.html">Meet Kinora <span aria-hidden="true">→</span></a>
@@ -66,10 +66,28 @@
       </div>
     </div>
 
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">04 / About</p>
+          <h2 id="aboutTitle">About me</h2>
+          <p>I’m a student at the University of Waterloo. I care about what a system does under real constraints and I try to show the unfinished parts too.</p>
+          <p>Outside software: competitive swimming with Swim Ottawa, climbing and piano.</p>
+          <p><a href="https://n23224.substack.com/p/beyond-large-language-models-rethinking" target="_blank" rel="noopener noreferrer">Read my article on social intelligence ↗</a></p>
+        </div>
+        <div id="experience"><p class="eyebrow">Professional background</p><h2>Experience</h2><ol class="timeline">
+          <li class="incoming"><span class="when">Winter 2027</span><div><h3>Infosys InStep</h3><p>Computer Engineering Intern, AI Agent Engineering, in Bengaluru, India.</p></div></li>
+          <li><span class="when">2026 – present</span><div><h3>UW Orbital</h3><p>Business &amp; Finance Team, University of Waterloo.</p></div></li>
+          <li><span class="when">2024 – present</span><div><h3>City of Ottawa</h3><p>Lifeguard &amp; Swim Instructor, Aquatics.</p></div></li>
+        </ol></div>
+      </div>
+    </section>
+    <section id="skills" class="skills" aria-labelledby="skillsTitle"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Technical capabilities</p><h2 id="skillsTitle">Skills</h2></div></div><div class="skills-grid"><article><h3>Programming</h3><p>Python, TypeScript, JavaScript, SQL</p></article><article><h3>Web development</h3><p>React, Next.js, APIs and Supabase</p></article><article><h3>Applied AI</h3><p>Agent workflows, cognitive systems and model evaluation</p></article><article><h3>Simulation</h3><p>Discrete-event simulation, vehicle dynamics and computational modeling</p></article><article><h3>Security</h3><p>Authentication, database permissions and threat modeling</p></article><article><h3>Engineering tools</h3><p>Git, Docker, automated testing and deployment</p></article></div></div></section>
+    <section id="academics" class="academics"><div class="wrap"><p class="eyebrow">Education</p><h2>Academics</h2><h3>University of Waterloo</h3><p>Co-operative undergraduate studies</p><a href="resumes.html">View résumé →</a></div></section>
     <section id="projects" aria-labelledby="projectsTitle">
       <div class="wrap">
         <div class="sec-head">
-          <div><p class="eyebrow">01 / Featured project</p><h2 id="projectsTitle">Kinora.</h2></div>
+          <div><p class="eyebrow">Selected work</p><h2 id="projectsTitle">Projects</h2></div>
           <p>The project I’m putting the most into right now.</p>
         </div>
         <article class="feature" aria-labelledby="kinoraTitle">
@@ -100,7 +118,7 @@
     <section class="range" id="range" aria-labelledby="rangeTitle">
       <div class="wrap">
         <div class="sec-head">
-          <div><p class="eyebrow">02 / Range</p><h2 id="rangeTitle">Different problems, same habit.</h2></div>
+          <div><p class="eyebrow">02 / Range</p><h2 id="rangeTitle">More featured projects</h2></div>
           <p>A social product, a simulator and a research evaluation. Each one is built to be tested, and each case study says what didn’t work.</p>
         </div>
         <div class="cards">
@@ -143,7 +161,7 @@
     <section class="more" aria-labelledby="moreTitle">
       <div class="wrap">
         <div class="sec-head">
-          <div><p class="eyebrow">03 / More work</p><h2 id="moreTitle">And a few more.</h2></div>
+          <div><p class="eyebrow">03 / More work</p><h2 id="moreTitle">Additional engineering projects</h2></div>
         </div>
         <ul class="more-list">
           <li><span class="n">01</span><h3>NeuroSim 2.0</h3><p>A simulated rocket-landing environment with a manual mission-control model and flight replay. No trained policy is claimed.</p><div class="links"><a href="neurosim-mission.html">Mission Control ↗</a><a href="projects/neurosim.html">Case study</a><a href="https://github.com/Tophacks/NeuroSim-2.0" target="_blank" rel="noopener noreferrer">Repo ↗</a></div></li>
@@ -155,28 +173,13 @@
       </div>
     </section>
 
-    <section class="about" id="about" aria-labelledby="aboutTitle">
-      <div class="wrap">
-        <div>
-          <p class="eyebrow">04 / About</p>
-          <h2 id="aboutTitle">Build it, test it, say what happened.</h2>
-          <p>I’m a student at the University of Waterloo. I care about what a system does under real constraints and I try to show the unfinished parts too.</p>
-          <p>Outside software: competitive swimming with Swim Ottawa, climbing and piano.</p>
-          <p><a href="https://n23224.substack.com/p/beyond-large-language-models-rethinking" target="_blank" rel="noopener noreferrer">Read my article on social intelligence ↗</a></p>
-        </div>
-        <ol class="timeline">
-          <li class="incoming"><span class="when">Winter 2027</span><div><h3>Infosys InStep</h3><p>Computer Engineering Intern, AI Agent Engineering, in Bengaluru, India.</p></div></li>
-          <li><span class="when">2026 – present</span><div><h3>UW Orbital</h3><p>Business &amp; Finance Team, University of Waterloo.</p></div></li>
-          <li><span class="when">2024 – present</span><div><h3>City of Ottawa</h3><p>Lifeguard &amp; Swim Instructor, Aquatics.</p></div></li>
-        </ol>
-      </div>
-    </section>
+
 
     <section class="contact" id="contact" aria-labelledby="contactTitle">
       <div class="wrap">
         <div class="contact-panel">
           <p class="eyebrow">05 / Contact</p>
-          <h2 id="contactTitle">Let’s build something useful.</h2>
+          <h2 id="contactTitle">Get in touch</h2>
           <p>Interested in collaboration, software, simulation or a good engineering question? I’m happy to connect.</p>
           <div class="cta-row">
             <a class="pill pill-dark" href="mailto:n2powell@uwaterloo.ca">Get in touch <span aria-hidden="true">↗</span></a>
