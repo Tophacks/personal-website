@@ -5,7 +5,7 @@ import { esc, a } from './html';
 export function renderClassic(): string {
   return `
 <header>
-  <p class="meta">Unofficial Star Wars-inspired fan project — <a href="#" data-return-3d>return to the 3D experience</a></p>
+  <p class="meta"><a href="#" data-return-3d>return to the 3D experience</a></p>
   <h1>${esc(person.name)}</h1>
   <p class="lead">${esc(person.title)} · ${esc(person.org)}</p>
   <nav aria-label="Sections"><ul>
