@@ -16,8 +16,8 @@ export interface IntroHooks {
 }
 
 const CAPTIONS: { t0: number; t1: number; main: string; sub: string }[] = [
-  { t0: 1.5, t1: 6.5, main: 'DEEP SPACE', sub: 'An Imperial-class Star Destroyer, roughly 1,600 m long' },
-  { t0: 8, t1: 12.5, main: 'AFT ENGINE ARRAY', sub: 'Original procedural model · unofficial fan project' },
+  { t0: 1.5, t1: 6.5, main: 'DEEP SPACE', sub: 'A starship, roughly 1,600 m long' },
+  { t0: 8, t1: 12.5, main: 'AFT ENGINE ARRAY', sub: 'Original procedural model' },
   { t0: 14, t1: 19.5, main: 'APPROACH VECTOR', sub: 'Command tower · docking portal' },
   { t0: 23.2, t1: 27.5, main: 'DOCKING AUTHORISED', sub: 'Entering the ship' },
   { t0: 31.2, t1: 34.4, main: 'COMMAND CHAMBER', sub: 'Blast doors opening' },
