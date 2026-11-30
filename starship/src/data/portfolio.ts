@@ -517,4 +517,4 @@ export const sections: SectionDef[] = [
   { id: 'contact', code: 'COMMUNICATIONS', label: 'Contact', subtitle: 'Email · GitHub · links', hotkey: '7' },
 ];
 
-export const DISCLAIMER = 'Unofficial Star Wars-inspired fan project. Not affiliated with, endorsed by or sponsored by Lucasfilm or Disney. All 3D assets, textures and sounds are original and procedurally generated.';
+export const DISCLAIMER = 'All 3D assets, textures and sounds are original and procedurally generated.';
