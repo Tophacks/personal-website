@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Unofficial Star Wars-inspired interactive 3D portfolio (Three.js + Vite).",
+  "description": "Interactive 3D command-bridge portfolio (Three.js + Vite).",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

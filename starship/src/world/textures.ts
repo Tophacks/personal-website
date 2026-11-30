@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mulberry32, valueNoise, fbm } from '../core/rng';
+import { mulberry32, valueNoise, fbm, hash2 } from '../core/rng';
 
 /**
  * Procedural PBR texture sets — every texture is generated at load from code,
@@ -8,6 +8,7 @@ import { mulberry32, valueNoise, fbm } from '../core/rng';
 export interface TexSet { map: THREE.CanvasTexture; bump: THREE.CanvasTexture; rough: THREE.CanvasTexture }
 
 interface PanelOpts {
+  macro?: number;
   size?: number; seed?: number; base: [number, number, number]; panels?: number; rivets?: boolean;
   weather?: number; plates?: boolean; grid?: boolean; vents?: boolean;
 }
@@ -24,7 +25,7 @@ export function panelTextures(o: PanelOpts): TexSet {
 
   // per-cell tone so panels differ subtly
   const cellTone: number[] = [];
-  for (let i = 0; i < n * n; i++) cellTone.push(0.85 + rnd() * 0.3);
+  for (let i = 0; i < n * n; i++) cellTone.push(0.95 + rnd() * 0.1);
 
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
@@ -42,10 +43,11 @@ export function panelTextures(o: PanelOpts): TexSet {
       if (o.plates !== false && edge > 12 && edge < 14) { h = 0.2; tone *= 0.6; }
       if (o.plates !== false && edge > 14) { h = 0.62; }
       // fine grain + weathering
-      const grain = valueNoise(x * 0.9, y * 0.9, seed) * 0.5 + valueNoise(x * 0.12, y * 0.12, seed + 3) * 0.5;
+      const grain = valueNoise(x * 0.3, y * 0.3, seed) * 0.35 + valueNoise(x * 0.04, y * 0.04, seed + 3) * 0.65;
       const streak = fbm(x * 0.01, y * 0.06, 3, seed + 9);                // vertical streaks
       const grime = fbm(x * 0.02, y * 0.02, 4, seed + 5);
-      tone *= 0.92 + grain * 0.14;
+      tone *= 0.96 + grain * 0.07;
+      if (o.macro) { const mc = size / o.macro, mx = Math.floor(x / mc), my = Math.floor(y / mc); tone *= 0.84 + hash2(mx, my, seed + 40) * 0.3; const me = Math.min(x % mc, mc - (x % mc), y % mc, mc - (y % mc)); if (me < 2.2) { tone *= 0.45; h = 0.1; } }
       tone *= 1 - weather * 0.35 * Math.max(0, streak - 0.45) * 2;
       rough = Math.min(1, rough + weather * 0.5 * grime + (1 - grain) * 0.1);
       if (o.grid) { const gx = x % 32, gy = y % 32; if (gx < 1 || gy < 1) { tone *= 0.7; h *= 0.7; } }
@@ -94,7 +96,7 @@ export function panelTextures(o: PanelOpts): TexSet {
 
 /** Floor: dark deck plating with diamond-tread zones. */
 export function floorTextures(seed = 7): TexSet {
-  const t = panelTextures({ size: 512, seed, base: [34, 38, 46], panels: 2, rivets: true, weather: 0.9, plates: false, grid: true });
+  const t = panelTextures({ size: 512, seed, base: [40, 44, 52], panels: 2, rivets: true, weather: 0.35, plates: false, grid: true });
   return t;
 }
 

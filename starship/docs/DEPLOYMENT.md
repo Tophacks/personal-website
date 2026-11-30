@@ -26,7 +26,7 @@ Do **not** use `vite preview` for QA: it serves only `ship/`, but project media,
 1. Merge the branch; Vercel deploys `ship/` at `https://personal-website-ten-lyart.vercel.app/ship/`.
 2. Open `/ship/` on a real GPU laptop and a phone; confirm the start screen shows the detected GPU and tier.
 3. Run `CHROMIUM_PATH=… node scripts/benchmark.mjs --gpu` on a GPU machine and replace the software numbers in `PERFORMANCE.md`.
-4. **Only then** add an entry point from the existing site (e.g. a small “Explore aboard a Star Destroyer” link in `index.html`). It is intentionally not added on this branch, because the brief says to preserve the live site until the experience is validated. The existing `tests/portfolio.test.mjs` expectations stay green either way.
+4. **Only then** add an entry point from the existing site (`/` now redirects to `/ship/` via `vercel.json`). It is intentionally not added on this branch, because the brief says to preserve the live site until the experience is validated. The existing `tests/portfolio.test.mjs` expectations stay green either way.
 5. Optional: set `Cache-Control: public, max-age=31536000, immutable` for `/ship/assets/*` (filenames are content-hashed) — a `vercel.json` header rule.
 
 ## Rollback

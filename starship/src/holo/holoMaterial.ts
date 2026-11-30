@@ -30,15 +30,15 @@ void main(){
   float vis = smoothstep(n - 0.04, n + 0.02, rv);
   float edge = smoothstep(n - 0.12, n, rv) * (1.0 - vis);
   // scan lines in world-space so they stay continuous across panels
-  float sl = 0.82 + 0.18 * sin(vWorld.y * 260.0 - uTime * 6.0 * uScan);
+  float sl = 0.95 + 0.05 * sin(vWorld.y * 320.0 - uTime * 2.0 * uScan);
   float sweep = smoothstep(0.0, 0.02, abs(fract(vWorld.y*0.5 - uTime*0.18) - 0.5) - 0.47) ; // rare bright sweep
-  float band = 1.0 + 0.55 * smoothstep(0.985, 1.0, sin(vUv.y*3.14159 - uTime*0.9 + vWorld.x));
+  float band = 1.0;
   float fres = pow(1.0 - abs(dot(normalize(vN), normalize(vView))), 2.0);
   float fl = 1.0 - uFlicker * (step(0.965, h21(vec2(floor(uTime*18.0), 1.0))) * 0.45 + 0.04*sin(uTime*53.0));
   vec3 c = uColor * (1.0 + uHover*0.9);
   float alpha = a * uOpacity * fl * sl * (vis + edge*1.6) * band;
-  vec3 col = c * (0.9 + fres*0.8) + vec3(0.35,0.65,1.0)*edge*2.2;
-  gl_FragColor = vec4(col * alpha * 1.6, alpha);
+  vec3 col = c * (0.7 + fres*0.45) + vec3(0.35,0.65,1.0)*edge*2.0;
+  gl_FragColor = vec4(col * alpha * 1.25, alpha);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;

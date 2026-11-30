@@ -3,7 +3,6 @@ import type { Mats } from './materials';
 import type { HoloClock } from '../holo/holoMaterial';
 import type { QualitySettings } from '../core/quality';
 import type { AudioEngine } from '../core/audio';
-import type { Door } from './components';
 
 export interface Interactable {
   id: string;
@@ -24,7 +23,6 @@ export interface BuildCtx {
 export interface RoomModule {
   group: THREE.Group;
   interactables: Interactable[];
-  doors?: Door[];
   update?: (dt: number, t: number, camera: THREE.Camera) => void;
   dispose?: () => void;
 }

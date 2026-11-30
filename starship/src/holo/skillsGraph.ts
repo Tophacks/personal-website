@@ -39,7 +39,7 @@ export class SkillsGraph {
     (this.group.userData as any).parts = parts;
     g.add(this.rotor); this.rotor.position.y = 2.15;
 
-    const Ri = 1.55, Ro = 3.1;
+    const Ri = 1.45, Ro = 2.9;
     const sMat = (c: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(2.2), toneMapped: false, transparent: true, opacity: 0.95 });
     skills.forEach((s, i) => {
       const a = (i / skills.length) * Math.PI * 2;

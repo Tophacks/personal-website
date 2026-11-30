@@ -20,18 +20,12 @@ export function panelTexture(s: PanelSpec): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d')!;
   g.clearRect(0, 0, W, H);
-  g.fillStyle = 'rgba(40,110,200,0.14)'; g.fillRect(8, 8, W - 16, H - 16);
-  // grid
-  g.strokeStyle = 'rgba(120,190,255,0.10)'; g.lineWidth = 1;
-  for (let x = 0; x < W; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
-  for (let y = 0; y < H; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-  // frame
-  g.strokeStyle = 'rgba(150,215,255,0.95)'; g.lineWidth = 3; g.strokeRect(10, 10, W - 20, H - 20);
-  g.lineWidth = 8; const L = 54;
-  for (const [x, y, dx, dy] of [[10, 10, 1, 1], [W - 10, 10, -1, 1], [10, H - 10, 1, -1], [W - 10, H - 10, -1, -1]] as number[][]) { g.beginPath(); g.moveTo(x, y + dy * L); g.lineTo(x, y); g.lineTo(x + dx * L, y); g.stroke(); }
+  g.fillStyle = 'rgba(60,110,175,0.24)'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(190,225,255,0.85)'; g.lineWidth = 3; g.strokeRect(6, 6, W - 12, H - 12);
+  g.fillStyle = 'rgba(190,225,255,0.9)'; g.fillRect(6, 6, 46, 4); g.fillRect(W - 52, H - 10, 46, 4);
   g.textBaseline = 'alphabetic'; g.fillStyle = 'rgba(200,236,255,1)';
   const pad = 56;
-  if (s.code) { g.font = `500 28px ${FONT_MONO}`; g.fillStyle = 'rgba(130,200,255,0.95)'; g.fillText(s.code, pad, 78); }
+  if (s.code) { g.font = `500 26px ${FONT_MONO}`; g.fillStyle = 'rgba(150,205,255,0.9)'; g.fillText(s.code, pad, 76); }
   g.fillStyle = 'rgba(225,244,255,1)';
   const ts = fitText(g, s.title, W - pad * 2, 92, '600', FONT_DISPLAY); g.font = `600 ${ts}px ${FONT_DISPLAY}`;
   g.fillText(s.title, pad, H * 0.5 + 10);

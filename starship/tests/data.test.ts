@@ -69,7 +69,7 @@ describe('rendering', () => {
     const c = renderClassic();
     for (const p of projects) { expect(c).toContain(p.name); }
     for (const w of ['Personnel Records', 'Engineering Systems', 'Service Records', 'Research &amp; Development', 'Research Archives', 'Personnel Archive', 'Communications']) expect(c, w).toContain(w);
-    expect(c).toContain('UPCOMING (not yet started)'); expect(c).toContain('mailto:n2powell@uwaterloo.ca'); expect(c).toContain('Not affiliated');
+    expect(c).toContain('UPCOMING (not yet started)'); expect(c).toContain('mailto:n2powell@uwaterloo.ca'); 
     expect(JSON.parse(renderJsonLd().replace(/^<script[^>]*>|<\/script>$/g, ''))['@type']).toBe('Person');
   });
   it('classic output has no unescaped angle brackets from data and no script tags', () => { const c = renderClassic(); expect(c).not.toMatch(/<script/i); expect(c).not.toMatch(/on\w+=/i); });

@@ -1,0 +1,8 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 e2e/bridge.spec.ts:40:3 › cinematic and bridge › full real-time cinematic plays on its own, then hands control to the visitor facing the command table (1.7m)
+  ✓  2 e2e/portfolio.spec.ts:36:3 › portfolio inside the bridge › projects: nine modules, every tab; TransitOps keeps its negative result; CognitiveEngine shows only public text (27.3s)
+
+  2 passed (2.2m)
+EXIT 0

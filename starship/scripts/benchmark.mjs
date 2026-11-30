@@ -17,12 +17,11 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 const version = browser.version();
 
 const spots = [
-  { id: 'command-chamber', x: 0, z: -8, yaw: 0, pitch: 0.05 },
-  { id: 'window-wall', x: 0, z: 14, yaw: 0, pitch: 0 },
-  { id: 'entry-corridor', x: 0, z: -40, yaw: 0, pitch: 0 },
-  { id: 'records-annex', x: 17, z: -35, yaw: 0, pitch: 0.1 },
-  { id: 'engineering-bay', x: 68, z: 10, yaw: Math.PI / 2, pitch: 0 },
-  { id: 'hangar-bay', x: -92, z: 10, yaw: Math.PI / 2, pitch: 0 },
+  { id: 'bridge-spawn', x: 0, z: 12, yaw: Math.PI, pitch: 0.06 },
+  { id: 'window-wall', x: 0, z: 8, yaw: 0, pitch: 0 },
+  { id: 'command-table', x: 0, z: -9, yaw: 0, pitch: 0.12 },
+  { id: 'west-stations', x: -5, z: 0, yaw: -1.9, pitch: 0.1 },
+  { id: 'skills-projector', x: 8, z: 4, yaw: 1.4, pitch: 0.1 },
 ];
 const out = { generated: new Date().toISOString(), browser: version, renderer: null, software: !gpu, viewport: '1280x720', tiers: {} };
 
@@ -37,12 +36,11 @@ for (const tier of ['low', 'medium', 'high']) {
   const page = await ctx.newPage();
   const t0 = Date.now(); const res = { loadMs: 0, bytes: 0 };
   let bytes = 0; page.on('response', async r => { try { const h = r.headers(); bytes += Number(h['content-length'] || 0); } catch { /* */ } });
-  await page.goto(`${base}/ship/index.html?quality=${tier}`);
-  await page.waitForFunction(() => !document.getElementById('btn-enter').disabled, null, { timeout: 120000 });
+  await page.goto(`${base}/ship/index.html?quality=${tier}&skip`);
+  await page.waitForFunction(() => window.__ship && window.__ship.state === 'play', null, { timeout: 180000 });
   res.loadMs = Date.now() - t0; res.bytes = bytes;
   res.timing = await page.evaluate(() => { const n = performance.getEntriesByType('navigation')[0]; return { domContentLoaded: Math.round(n.domContentLoadedEventEnd), responseEnd: Math.round(n.responseEnd) }; });
-  await page.evaluate(() => document.getElementById('btn-skip').click()); await page.waitForFunction(() => window.__ship.state === 'play', null, { timeout: 180000 });
-  await page.evaluate(() => window.__ship.whenLoaded()); await page.waitForTimeout(3000);
+  await page.waitForTimeout(3000);
   res.heapAfterLoadMB = (await page.evaluate(() => window.__ship.stats())).heapMB;
   res.spots = {};
   for (const s of spots) {
@@ -52,7 +50,7 @@ for (const tier of ['low', 'medium', 'high']) {
   }
   // exterior (cinematic) view
   await page.evaluate(() => { const a = window.__ship.app; a.state = 'intro'; a.director.running = false; });
-  for (const [label, t] of [['intro-reveal', 3], ['intro-flyover', 14], ['intro-approach', 21]]) {
+  for (const [label, t] of [['cinematic-reveal', 3], ['cinematic-flank', 15], ['cinematic-tower', 25], ['cinematic-window', 29]]) {
     await page.evaluate(t => window.__ship.seekIntro(t), t); await page.waitForTimeout(400);
     res.spots[label] = pick(await measure(page, 4000));
   }

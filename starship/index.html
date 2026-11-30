@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Nathaniel Powell — Software, Simulation &amp; Intelligent Systems · 3D Portfolio</title>
   <meta name="description" content="Interactive 3D portfolio of Nathaniel Powell (University of Waterloo): software engineering, simulation and AI systems — explored aboard a starship. Accessible HTML version included.">
   <meta name="theme-color" content="#05070b">
@@ -17,100 +17,62 @@
   <a class="skip-link" id="skip-classic" href="#classic">Skip the 3D experience — open the accessible portfolio</a>
 
   <div id="app" aria-label="Interactive 3D starship portfolio">
-    <canvas id="gl" tabindex="-1" aria-label="3D view of the starship interior. Use the on-screen navigation menu or keyboard shortcuts: M opens the destination menu, number keys 1 to 7 open portfolio sections."></canvas>
+    <canvas id="gl" tabindex="-1" aria-label="3D view of the command bridge. Use the menu for destinations, or press M. Number keys 1 to 7 open portfolio sections."></canvas>
+    <div id="fade" class="layer"></div>
+    <div id="loadbar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress-bar"></i></div>
 
-    <!-- intro overlays -->
-    <div id="fade" class="layer"></div><div id="flash" class="layer"></div>
-    <div id="lb-top" class="letterbox"></div><div id="lb-bot" class="letterbox"></div>
-    <div id="caption" aria-live="polite"><div class="cap-main"></div><div class="cap-sub"></div></div>
-    <button id="skip-intro" class="btn ghost" hidden>Skip intro <kbd>Esc</kbd></button>
+    <div id="chrome">
+      <button class="chip-btn" id="btn-sound" aria-pressed="false" aria-label="Sound off. Turn sound on"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path id="snd-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0"/></svg></button>
+      <button class="chip-btn" id="btn-menu" aria-haspopup="dialog" aria-controls="navmenu" hidden>Menu</button>
+    </div>
+    <button id="skip-intro" class="skip" hidden>Skip</button>
 
-    <!-- boot / start screen -->
-    <section id="boot" role="dialog" aria-modal="true" aria-labelledby="boot-title">
-      <div class="boot-card">
-        <p class="eyebrow">Interactive portfolio</p>
-        <h1 id="boot-title">Nathaniel Powell</h1>
-        <p class="lede">Software, Simulation &amp; Intelligent Systems · University of Waterloo</p>
-        <p class="boot-copy">Step aboard a starship and use its holographic systems to explore my work.</p>
-        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading ship systems"><span id="progress-bar"></span></div>
-        <p id="boot-status" class="status" aria-live="polite">Initialising…</p>
-        <div class="boot-actions">
-          <button id="btn-enter" class="btn primary" disabled>Enter the ship</button>
-          <button id="btn-skip" class="btn" disabled>Skip intro</button>
-          <a id="btn-classic" class="btn ghost" href="#classic">View portfolio</a>
-        </div>
-        <details class="boot-settings"><summary>Experience settings</summary><div class="boot-opts">
-          <label class="check"><input type="checkbox" id="opt-sound"> Enable sound <span class="muted">(off by default)</span></label>
-          <label class="sel">Graphics <select id="opt-quality" aria-label="Graphics quality"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
-        </div></details>
-        <p id="boot-note" class="muted small"></p>
-        <p class="boot-original"><a href="../index.html">Original website</a></p>
-      </div>
-    </section>
-
-    <!-- in-world HUD -->
     <div id="hud" hidden>
       <div id="crosshair" aria-hidden="true"></div>
-      <div id="location" aria-live="polite"></div>
       <div id="prompt" role="status" aria-live="polite" hidden></div>
       <div id="toast" role="status" aria-live="polite" hidden></div>
-      <div class="dock tr" role="toolbar" aria-label="Ship controls">
-        <button class="btn icon" id="btn-nav" aria-haspopup="dialog" aria-controls="navmenu" title="Destinations (M)">Navigate <kbd>M</kbd></button>
-        <button class="btn icon" id="btn-sound" aria-pressed="false" title="Toggle sound">Sound: off</button>
-        <button class="btn icon" id="btn-settings" aria-haspopup="dialog" aria-controls="settings" title="Settings">Settings</button>
-        <button class="btn icon" id="btn-help" aria-haspopup="dialog" aria-controls="help" title="Help">Help <kbd>?</kbd></button>
-        <a class="btn icon" id="btn-classic2" href="#classic">Accessible version</a>
-      </div>
-      <div class="dock br" aria-label="Quick access">
-        <button class="btn" id="q-projects">Projects</button>
-        <button class="btn" id="q-resume">Résumé</button>
-        <button class="btn" id="q-home">Return to command</button>
-      </div>
-      <figure id="minimap-wrap" class="bl"><canvas id="minimap" width="300" height="190" aria-label="Ship minimap. Destinations are also listed in the Navigate menu."></canvas><figcaption>SHIP PLAN · click a marker to travel</figcaption></figure>
       <div id="stick" aria-hidden="true"><i></i></div>
       <pre id="stats" hidden aria-hidden="true"></pre>
     </div>
 
-    <!-- destinations -->
     <div id="navmenu" class="panel" role="dialog" aria-modal="true" aria-labelledby="nav-title" hidden>
-      <h2 id="nav-title">Ship navigation</h2>
-      <p class="muted small">Choose a destination — the camera will walk you there. You can interrupt by moving.</p>
+      <h2 id="nav-title">Go to</h2>
       <ul id="nav-list" class="nav-list"></ul>
-      <div class="row"><button class="btn" id="nav-close">Close <kbd>Esc</kbd></button></div>
+      <div class="menu-row">
+        <button class="text-btn" id="nav-sound" aria-pressed="false">Sound</button>
+        <button class="text-btn" id="btn-settings" aria-haspopup="dialog" aria-controls="settings">Settings</button>
+        <button class="text-btn" id="btn-help" aria-haspopup="dialog" aria-controls="help">Controls</button>
+        <a class="text-btn" id="btn-classic2" href="#classic">Text version</a>
+        <button class="text-btn close" id="nav-close">Close</button>
+      </div>
     </div>
     <div id="settings" class="panel" role="dialog" aria-modal="true" aria-labelledby="set-title" hidden>
       <h2 id="set-title">Settings</h2>
-      <label class="sel">Graphics quality <select id="set-quality"><option value="auto">Auto (adaptive)</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+      <label class="sel">Graphics <select id="set-quality"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
       <label class="range">Look sensitivity <input type="range" id="set-sens" min="0.4" max="2.4" step="0.1" value="1"></label>
-      <label class="check"><input type="checkbox" id="set-bob" checked> Camera head-bob</label>
+      <label class="check"><input type="checkbox" id="set-bob" checked> Head bob</label>
       <label class="check"><input type="checkbox" id="set-invert"> Invert vertical look</label>
-      <label class="check"><input type="checkbox" id="set-motion"> Reduce motion (no flicker, rotation or bob)</label>
-      <label class="check"><input type="checkbox" id="set-stats"> Show performance overlay <kbd>`</kbd></label>
-      <label class="check"><input type="checkbox" id="set-sprint"> Sprint toggle (touch / one-handed)</label>
-      <div class="row"><button class="btn" id="set-close">Close <kbd>Esc</kbd></button></div>
+      <label class="check"><input type="checkbox" id="set-motion"> Reduce motion</label>
+      <label class="check"><input type="checkbox" id="set-sprint"> Sprint toggle</label>
+      <label class="check"><input type="checkbox" id="set-stats"> Performance overlay</label>
+      <div class="menu-row"><button class="text-btn close" id="set-close">Close</button></div>
     </div>
     <div id="help" class="panel" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
       <h2 id="help-title">Controls</h2>
       <dl class="keys">
-        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows</dt><dd>Move</dd></div>
-        <div><dt>Mouse (click view to capture)</dt><dd>Look around</dd></div>
-        <div><dt><kbd>Shift</kbd></dt><dd>Sprint</dd></div>
-        <div><dt><kbd>E</kbd> / <kbd>Enter</kbd> / click</dt><dd>Use the highlighted hologram or terminal</dd></div>
-        <div><dt><kbd>1</kbd>–<kbd>7</kbd></dt><dd>Open a portfolio section from anywhere</dd></div>
-        <div><dt><kbd>M</kbd></dt><dd>Destinations menu (automatic travel)</dd></div>
-        <div><dt><kbd>H</kbd></dt><dd>Return to the command chamber</dd></div>
-        <div><dt><kbd>Esc</kbd></dt><dd>Close panel / release mouse</dd></div>
-        <div><dt>Touch</dt><dd>Left thumb moves, right thumb looks, tap holograms to open</dd></div>
+        <div><dt>W A S D / arrows</dt><dd>Move</dd></div><div><dt>Mouse (click view)</dt><dd>Look</dd></div><div><dt>Shift</dt><dd>Sprint</dd></div>
+        <div><dt>E / Enter / click</dt><dd>Use a hologram or console</dd></div><div><dt>1 – 7</dt><dd>Open a section</dd></div>
+        <div><dt>M</dt><dd>Menu: walk to a destination</dd></div><div><dt>H</dt><dd>Back to the command table</dd></div><div><dt>Esc</dt><dd>Close / skip</dd></div>
+        <div><dt>Touch</dt><dd>Left thumb moves, right thumb looks, tap to use</dd></div>
       </dl>
-      <div class="row"><button class="btn" id="help-close">Close <kbd>Esc</kbd></button></div>
+      <div class="menu-row"><button class="text-btn close" id="help-close">Close</button></div>
     </div>
 
-    <!-- holographic reader -->
     <div id="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
       <div class="reader-frame">
         <header class="reader-head">
           <div><p class="eyebrow" id="reader-code"></p><h2 id="reader-title" tabindex="-1"></h2></div>
-          <div class="reader-actions"><button class="btn primary" id="reader-close">Close <kbd>Esc</kbd></button></div>
+          <button class="text-btn close" id="reader-close" aria-label="Close">Close</button>
         </header>
         <nav id="reader-tabs" aria-label="Portfolio sections"></nav>
         <div id="reader-body" class="reader-body"></div>
@@ -122,8 +84,6 @@
   <main id="classic" inert>
     <!--CLASSIC-->
   </main>
-
-  <footer id="notice" role="contentinfo">All assets are original.</footer>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
