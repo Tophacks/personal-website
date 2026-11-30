@@ -1,23 +1,22 @@
 import { expect, type Page, type TestInfo } from '@playwright/test';
 import { PNG } from 'pngjs';
 
-export const URL3D = '/ship/index.html?quality=low';
+export const BASE = '/ship/index.html?quality=low';
 
-export async function boot(page: Page, qs = '') {
+/** Open the page and collect errors. `qs` e.g. '&skip' jumps straight to the bridge. */
+export async function open(page: Page, qs = '') {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
-  await page.goto(URL3D + qs);
-  await page.waitForFunction(() => !(document.getElementById('btn-enter') as HTMLButtonElement | null)?.disabled, null, { timeout: 90_000 });
+  await page.goto(BASE + qs);
   return errors;
 }
-export async function enterSkipped(page: Page) {
-  const errors = await boot(page);
-  await page.click('#btn-skip');
-  await page.waitForFunction(() => (window as any).__ship?.state === 'play', null, { timeout: 30_000 });
-  // let the lazily-built decks finish so shader compilation hitches do not distort timing-based assertions
-  await page.evaluate(() => (window as any).__ship.whenLoaded()); await page.waitForTimeout(1500);
-  return errors;
+export async function intro(page: Page, qs = '') { const e = await open(page, qs); await page.waitForFunction(() => (window as any).__ship?.state === 'intro', null, { timeout: 120_000 }); return e; }
+export async function bridge(page: Page, qs = '') {
+  const e = await open(page, '&skip&freeze' + qs);   // &freeze: no background redraw under an open reader (keeps CPU-rendered tests responsive)
+  await page.waitForFunction(() => (window as any).__ship?.state === 'play', null, { timeout: 120_000 });
+  await page.waitForTimeout(1200);
+  return e;
 }
 /** Run `fn(window.__ship)` inside the page (returns its awaited result). */
 export const ship = <T>(page: Page, fn: (s: any) => T | Promise<T>): Promise<T> => page.evaluate(`(${fn.toString()})(window.__ship)`) as Promise<T>;
@@ -33,13 +32,13 @@ export function stats(buf: Buffer, rect?: { x: number; y: number; w: number; h: 
   }
   const mean = sum / n; return { mean, std: Math.sqrt(Math.max(0, sum2 / n - mean * mean)), bright: bright / n, colors: buckets.size };
 }
-export async function shot(page: Page, info: TestInfo, name: string, clip = true) {
+export async function shot(page: Page, info: TestInfo, name: string) {
   const buf = await page.screenshot(); await info.attach(name, { body: buf, contentType: 'image/png' });
   if (process.env.SAVE_SHOTS) { const { writeFileSync, mkdirSync } = await import('node:fs'); mkdirSync('docs/screenshots', { recursive: true }); writeFileSync(`docs/screenshots/${name}.jpg`, await page.screenshot({ type: 'jpeg', quality: 85 })); }
-  void clip; return buf;
+  return buf;
 }
 export function noErrors(errors: string[]) {
-  // GPU-driver chatter is not an application error
   const real = errors.filter(e => !/GPU stall|GL Driver Message|Failed to load resource.*(fonts|woff)/i.test(e));
   expect(real, real.join('\n')).toEqual([]);
 }
+export const FORBIDDEN = /star\s*wars|disney|lucasfilm|fan[\s-]*project|imperial|star\s*destroyer|unofficial/i;

@@ -37,21 +37,21 @@ export class CameraPath {
   }
 }
 
-/** Opening shot list. World space; the tower/command chamber is at the origin, hull top ≈ y −75. */
+/**
+ * Opening shot list (world space; the bridge is at the origin, its windows face +z, hull top ≈ y −75).
+ * One continuous move: bow-side reveal → low pass along the port flank → rise over the wing → bridge windows → through the glass.
+ */
 export const INTRO_KEYS: Key[] = [
-  { t: 0,    p: [860, 190, -1260],  l: [0, -120, 120],  fov: 38 },
-  { t: 4.5,  p: [610, 130, -1000],  l: [0, -130, -150],  fov: 38 },
-  { t: 8,    p: [300, -40, -760],   l: [0, -150, -440],  fov: 44 },
-  { t: 11,   p: [190, -50, -500],   l: [0, -60, -120],   fov: 52 },
-  { t: 14,   p: [225, -52, -300],   l: [60, -40, -40],   fov: 62 },
-  { t: 17,   p: [130, -8, -190],    l: [0, 6, -62],      fov: 62 },
-  { t: 20,   p: [40, 9, -110],      l: [0, 5, -62],      fov: 62 },
-  { t: 22.5, p: [0, 5.2, -70],      l: [0, 4, -40],      fov: 66 },
-  { t: 24,   p: [0, 4.2, -60],      l: [0, 2.6, -30],    fov: 70 },
-  { t: 26,   p: [0, 1.75, -51],     l: [0, 2.0, -20],    fov: 72 },
-  { t: 29,   p: [0, 1.7, -40],      l: [0, 3.0, -20],    fov: 72 },
-  { t: 31.5, p: [0, 1.7, -31],      l: [0, 3.4, -20],    fov: 72 },
-  { t: 34,   p: [0, 1.7, -21],      l: [0, 3.0, 0],      fov: 72 },
-  { t: 36.5, p: [0, 1.7, -13],      l: [0, 2.9, 0],      fov: 72 },
-  { t: 40,   p: [0, 1.7, -8],       l: [0, 2.5, 3],      fov: 72 },
+  { t: 0,    p: [-980, 420, -1500], l: [0, -60, 320],  fov: 34 },
+  { t: 7,    p: [-760, 300, -800],  l: [0, -60, 300],  fov: 36 },
+  { t: 13,   p: [-480, 160, -120],  l: [0, -20, 120],  fov: 42 },
+  { t: 18,   p: [-330, 90, 340],    l: [0, 6, 20],     fov: 50 },
+  { t: 22,   p: [-170, 52, 330],    l: [0, 6, 26],     fov: 56 },
+  { t: 25.5, p: [-52, 24, 150],     l: [0, 5, 26],     fov: 62 },
+  { t: 28.5, p: [0, 7, 62],         l: [0, 4, 24],     fov: 66 },
+  { t: 30.8, p: [0, 3.4, 33],       l: [0, 3, 10],     fov: 70 },
+  { t: 33,   p: [0, 2.2, 16],       l: [0, 3, -4],     fov: 72 },
+  { t: 35,   p: [0, 1.75, 12],      l: [0, 2.4, -10],  fov: 72 },
 ];
+/** Time at which the camera crosses the window glass (z = 26). */
+export const GLASS_T = 31.4;

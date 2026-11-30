@@ -516,5 +516,3 @@ export const sections: SectionDef[] = [
   { id: 'resume', code: 'PERSONNEL ARCHIVE', label: 'Résumé', subtitle: 'Four PDF versions', hotkey: '6' },
   { id: 'contact', code: 'COMMUNICATIONS', label: 'Contact', subtitle: 'Email · GitHub · links', hotkey: '7' },
 ];
-
-export const DISCLAIMER = 'All 3D assets, textures and sounds are original and procedurally generated.';

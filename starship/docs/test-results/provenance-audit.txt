@@ -3,9 +3,9 @@
 > node scripts/verify-provenance.mjs
 
 1. Shipped bundle contains only HTML/JS/CSS (no images, models, audio or fonts)
-  ✓ ship/: 6 files, all code
+  ✓ ship/: 3 files, all code
 2. No binary assets or 3D/audio files in the source tree
-  ✓ src/: 39 files, 0 binary assets
+  ✓ src/: 35 files, 0 binary assets
 3. No third-party network origins in code (all assets are generated locally)
   ✓ hosts referenced: personal-website-ten-lyart.vercel.app, quadmates.ca, transitops-phi.vercel.app, github.com, staff-management-app-da8r.vercel.app, n23224.substack.com, schema.org
 4. Fonts are reused from the existing site (SIL OFL) and exist

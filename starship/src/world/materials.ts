@@ -34,17 +34,17 @@ void main(){
   float scan = 0.88 + 0.12*sin(vUv.y*120.0 + uTime*3.0);
   float edge = smoothstep(0.0,0.03,f.x)*smoothstep(1.0,0.97,f.x)*smoothstep(0.0,0.03,f.y)*smoothstep(1.0,0.97,f.y);
   c *= scan * (0.4+0.6*edge);
-  gl_FragColor = vec4(c*1.4, 1.0);
+  gl_FragColor = vec4(c*2.1, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
 
-export function createMaterials(): Mats {
+export function createMaterials(texSize = 1024): Mats {
   const uniforms = { time: { value: 0 } };
-  const hullT = panelTextures({ size: 512, seed: 11, base: [150, 154, 160], panels: 8, weather: 0.45, rivets: false, plates: false, vents: false });
-  const hullDT = panelTextures({ size: 512, seed: 12, base: [88, 92, 100], panels: 8, weather: 0.55, rivets: false, plates: false });
-  const wallT = panelTextures({ size: 512, seed: 21, base: [92, 98, 108], panels: 1, weather: 0.6, vents: false });
-  const wallDT = panelTextures({ size: 512, seed: 22, base: [52, 57, 66], panels: 2, weather: 0.7 });
+  const hullT = panelTextures({ size: texSize, seed: 11, base: [158, 162, 168], panels: 8, macro: 2, weather: 0.5, rivets: false, plates: true, vents: true });
+  const hullDT = panelTextures({ size: texSize, seed: 12, base: [96, 100, 108], panels: 8, macro: 2, weather: 0.6, rivets: false, plates: true });
+  const wallT = panelTextures({ size: 512, seed: 21, base: [100, 106, 116], panels: 1, weather: 0.22, vents: false });
+  const wallDT = panelTextures({ size: 512, seed: 22, base: [58, 63, 72], panels: 2, weather: 0.3 });
   const floorT = floorTextures(31);
   const ceilT = panelTextures({ size: 512, seed: 41, base: [58, 63, 72], panels: 2, weather: 0.5 });
   const machT = panelTextures({ size: 512, seed: 51, base: [86, 92, 102], panels: 2, weather: 0.8, vents: true });
@@ -62,7 +62,7 @@ export function createMaterials(): Mats {
     floor: std(floorT, 0.8, 0.75, 1.0, 0x80868f), ceiling: std(ceilT, 0.7, 1.0, 1.0, 0x9aa2ae),
     machine: std(machT, 0.85, 0.9, 1.2), console: std(machT, 0.8, 0.9, 1.0, 0x9aa2b0), blast: std(blastT, 0.85, 0.9, 1.6, 0xb8c0cc),
     strip: new THREE.MeshBasicMaterial({ color: hdr(0.62, 0.8, 1.0, 1.5), toneMapped: false }),
-    panelLight: new THREE.MeshBasicMaterial({ color: hdr(0.78, 0.88, 1.0, 1.15), toneMapped: false }),
+    panelLight: new THREE.MeshBasicMaterial({ color: hdr(0.78, 0.88, 1.0, 0.7), toneMapped: false }),
     stripDim: new THREE.MeshBasicMaterial({ color: hdr(0.4, 0.6, 1.0, 1.1), toneMapped: false }),
     amber: new THREE.MeshBasicMaterial({ color: hdr(1.0, 0.55, 0.15, 2.0), toneMapped: false }),
     red: new THREE.MeshBasicMaterial({ color: hdr(1.0, 0.12, 0.08, 1.8), toneMapped: false }),

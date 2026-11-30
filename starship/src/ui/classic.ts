@@ -1,4 +1,4 @@
-import { person, projects, roles, skills, publications, researchInterests, resumes, site, DISCLAIMER } from '../data/portfolio';
+import { person, projects, roles, skills, publications, researchInterests, resumes, site } from '../data/portfolio';
 import { esc, a } from './html';
 
 /** Server-style rendering of the same data for the crawlable, accessible, no-WebGL portfolio. Runs at build time and in tests. */
@@ -45,7 +45,7 @@ export function renderClassic(): string {
 <section aria-labelledby="c-contact"><h2 id="c-contact">Communications — Contact</h2>
   <ul><li>Email: ${a('mailto:' + person.email, person.email)}</li><li>GitHub: ${a(person.github, 'github.com/Tophacks')}</li><li>Article: ${a(person.substack, 'Social intelligence (Substack)')}</li><li>Quadmates: ${a(person.quadmates, 'quadmates.ca')}</li><li>${a(site('index.html'), 'Original portfolio website')}</li></ul>
 </section>
-<p class="meta">${esc(DISCLAIMER)}</p>`;
+`;
 }
 
 export function renderJsonLd(): string {

@@ -1,0 +1,15 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 e2e/accessibility.spec.ts:61:3 › mobile portrait (touch) › the cinematic frames the ship in portrait; no horizontal overflow; no stray strip at the top (31.3s)
+  ✓  2 e2e/accessibility.spec.ts:70:3 › mobile portrait (touch) › touch controls: joystick moves, tap opens a hologram, controls are minimal (16.8s)
+  ✓  3 e2e/accessibility.spec.ts:84:3 › mobile portrait (touch) › reader is a bottom sheet: readable type, no overflow, content respects the safe area (5.7s)
+  ✓  4 e2e/accessibility.spec.ts:91:3 › mobile portrait (touch) › the menu is a bottom sheet with 48 px rows (14.8s)
+  ✓  5 e2e/bridge.spec.ts:5:3 › cinematic and bridge › starts the cinematic by itself: no menu, no text overlays, no loading panel; only a discreet skip and a sound toggle (13.8s)
+  ✓  6 e2e/bridge.spec.ts:16:3 › cinematic and bridge › no Star Wars, Disney, Lucasfilm, "fan project", Imperial or Star Destroyer wording anywhere public (HTML, metadata, rendered text, classic page) (22.5s)
+  ✓  7 e2e/bridge.spec.ts:26:3 › cinematic and bridge › one continuous shot: frames are real images from deep space through the bridge window to the bridge; the tower shell is removed only after the glass (2.0m)
+  ✓  8 e2e/bridge.spec.ts:55:3 › cinematic and bridge › the bridge holds every portfolio system: nine project holograms, six stations, nine skill nodes (25.4s)
+  ✓  9 e2e/bridge.spec.ts:66:3 › cinematic and bridge › the window wall shows deep space and the bridge is lit (18.0s)
+
+  9 passed (4.5m)
+EXIT 0

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { CameraPath, INTRO_KEYS } from '../src/cinematic/path';
+import { CameraPath, INTRO_KEYS, GLASS_T } from '../src/cinematic/path';
 import { AdaptiveQuality, TIERS } from '../src/core/quality';
 import { mulberry32, angleDelta, damp, clamp } from '../src/core/rng';
 import { esc, safeUrl } from '../src/ui/html';
@@ -22,15 +22,16 @@ describe('camera path', () => {
       for (let i = 0; i < 3; i++) expect(Math.abs((b[i] - a[i]) - (c[i] - b[i])) / e).toBeLessThan(5);
     }
   });
-  it('slows to walking pace inside the ship', () => {
-    const inside = INTRO_KEYS.filter(k => k.t >= 26);
-    for (let i = 1; i < inside.length; i++) { const a = inside[i - 1], b = inside[i]; const v = Math.hypot(b.p[0] - a.p[0], b.p[1] - a.p[1], b.p[2] - a.p[2]) / (b.t - a.t); expect(v, `${a.t}-${b.t}`).toBeLessThan(6); }
+  it('slows to walking pace after passing the glass', () => {
+    const inside = INTRO_KEYS.filter(k => k.t >= 30.5);
+    for (let i = 1; i < inside.length; i++) { const a = inside[i - 1], b = inside[i]; const v = Math.hypot(b.p[0] - a.p[0], b.p[1] - a.p[1], b.p[2] - a.p[2]) / (b.t - a.t); expect(v, `${a.t}-${b.t}`).toBeLessThan(9); }
   });
-  it('never dips below the hull while flying over it', () => {
-    for (let t = 8; t <= 23; t += 0.1) { const [x, y, z] = path.sample(t).p; if (z > -420 && z < -62 && Math.abs(x) < 300) expect(y, `t=${t}`).toBeGreaterThan(hullTopY(z) + 8); }
+  it('passes through the window opening (x within the band, y between sill and head) when crossing the glass plane', () => {
+    for (let t = 28; t <= 33; t += 0.02) { const [x, y, z] = path.sample(t).p; if (Math.abs(z - 26) < 0.5) { expect(Math.abs(x)).toBeLessThan(27); expect(y).toBeGreaterThan(1.1); expect(y).toBeLessThan(12.6); } }
+    expect(path.sample(GLASS_T).p[2]).toBeGreaterThan(20); expect(path.sample(GLASS_T).p[2]).toBeLessThan(30);
   });
-  it('ends at the command-table viewpoint, facing the table', () => {
-    const e = path.sample(path.duration); expect(e.p[2]).toBeCloseTo(-8, 3); expect(e.l[2]).toBeGreaterThan(e.p[2]);
+  it('stays clear of the tower shell and window frame until the glass', () => {
+    for (let t = 24; t <= GLASS_T; t += 0.05) { const [x, y, z] = path.sample(t).p; if (z > 28 && z < 38) { expect(Math.abs(x), `t=${t}`).toBeLessThan(26.5); expect(y).toBeGreaterThan(1.0); expect(y).toBeLessThan(12.7); } }
   });
   it('rejects non-monotonic keys', () => { expect(() => new CameraPath([{ t: 1, p: [0, 0, 0], l: [0, 0, 1], fov: 50 }, { t: 1, p: [1, 0, 0], l: [0, 0, 1], fov: 50 }])).toThrow(); });
 });

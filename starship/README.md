@@ -1,12 +1,12 @@
-# Star Destroyer portfolio (`/ship/`)
+# 3D bridge portfolio (`/ship/`)
 
-An unofficial, Star Wars-inspired, fully real-time 3D version of the portfolio. You arrive in deep space, fly over an Imperial-class Star Destroyer, enter through its docking portal, wait for the blast doors, and use a holographic command table to explore the work. Everything is generated in the browser — no downloaded models, textures or sounds.
+A cinematic, fully real-time 3D portfolio. One continuous camera move flies from deep space along a capital ship's hull to its command tower, through the bridge windows and into the command bridge, then hands control to the visitor. Every portfolio section is a holographic system inside the bridge. Everything (geometry, textures, sound) is generated in the browser.
 
-* **Try it:** `/ship/` (after merge) · **Accessible version:** `/ship/?mode=classic` · **Original site:** `/`
-* **Docs:** [PLAN](docs/PLAN.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [ASSETS / provenance](docs/ASSETS.md) · [PERFORMANCE](docs/PERFORMANCE.md) · [TESTING](docs/TESTING.md) · [SECURITY](docs/SECURITY.md) · [DEPLOYMENT](docs/DEPLOYMENT.md)
+* **Open:** `/ship/` (the site root redirects here) · **Accessible text version:** `/ship/?mode=classic`
+* **Docs:** [PLAN](docs/PLAN.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [ASSETS](docs/ASSETS.md) · [PERFORMANCE](docs/PERFORMANCE.md) · [TESTING](docs/TESTING.md) · [SECURITY](docs/SECURITY.md) · [DEPLOYMENT](docs/DEPLOYMENT.md)
 
 ## Controls
-`W A S D` move · `Shift` sprint · mouse look (click the view) · `E` / click use hologram · `1`–`7` open a section · `M` destinations (automatic travel) · `H` return to command · `Esc` close / skip intro · touch: left thumb moves, right thumb looks, tap to open.
+`W A S D` move · `Shift` sprint · click to look · `E` / click use a hologram · `1`–`7` open a section · `M` menu (walk to a destination) · `H` back to the command table · `Esc` close / skip. Touch: left thumb moves, right thumb looks, tap to use.
 
 ## Develop
 ```bash
@@ -16,4 +16,3 @@ npm test             # unit tests (vitest)
 npm run build        # → ../ship
 npx playwright test  # E2E (set CHROMIUM_PATH to reuse an installed browser)
 ```
-Unofficial fan project. Not affiliated with, endorsed by or sponsored by Lucasfilm or Disney.
