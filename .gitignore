@@ -2,3 +2,7 @@ node_modules/
 starship/test-results/
 starship/playwright-report/
 .DS_Store
+starship/blender/out/
+starship/blender/sources/
+starship/blender/textures/
+starship/blender/__pycache__/

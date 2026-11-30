@@ -8,6 +8,7 @@ import { AudioEngine } from './core/audio';
 import { Input } from './core/input';
 import { createMaterials, type Mats } from './world/materials';
 import { Exterior } from './world/exterior';
+import { loadModel, prepare } from './assets/models';
 import { Sky } from './world/sky';
 import { LightPool } from './world/lightpool';
 import { HoloClock } from './holo/holoMaterial';
@@ -93,6 +94,7 @@ class App {
     h.progress(36); await tick();
     this.sky = new Sky(q.starCount); this.sceneExt.add(this.sky.group);
     this.exterior = new Exterior(this.M, q); this.exterior.setDetail(q.greebles); this.sceneExt.add(this.exterior.group);
+    if (!params.has('procedural')) await this.loadShip(q.tier === 'high' && !this.caps.coarsePointer ? 'ship_hi' : 'ship_lo');
     this.sun = new THREE.DirectionalLight(0xfff3e4, 3.4); this.sun.position.set(560, 1000, 520); this.sun.target.position.set(0, -50, -40); this.sceneExt.add(this.sun, this.sun.target);
     const sc = this.sun.shadow.camera; sc.left = -380; sc.right = 380; sc.top = 380; sc.bottom = -380; sc.near = 200; sc.far = 2600; this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 1.2;
     const rim = new THREE.DirectionalLight(0xa9bfe6, 0.9); rim.position.set(-700, 250, -900); this.sceneExt.add(rim);
@@ -155,6 +157,15 @@ class App {
     const n = $('nav-sound'); n.setAttribute('aria-pressed', String(on)); n.textContent = on ? 'Sound on' : 'Sound';
     if (on) { this.audio.blip('select'); if (this.state === 'intro') this.audio.engineRumble(Math.max(2, this.director.total - this.director.t)); }
   }
+  /** Blender-authored hull (see blender/). Any failure keeps the procedural ship. */
+  async loadShip(name: string) {
+    try {
+      const g = await loadModel(name, f => this.hud.progress(36 + f * 24));
+      prepare(g.scene, { anisotropy: Math.min(8, this.pipeline.renderer.capabilities.getMaxAnisotropy()), envIntensity: 1 });
+      if (!this.exterior.attachModel(g.scene)) console.warn('ship model has no Tower node; using procedural hull'); else this.shipModel = name;
+    } catch (e) { console.warn('ship model unavailable; using procedural hull', e); }
+  }
+  shipModel = '';
   applyQualityChoice(v: string) { if (v === 'auto') { this.auto = true; this.governor = new AdaptiveQuality(this.tier); } else { this.auto = false; this.setQuality(v as QualityTier); } $<HTMLSelectElement>('set-quality').value = v; }
   setQuality(t: QualityTier, initial = false) {
     this.tier = t; const q = TIERS[t];
@@ -282,7 +293,7 @@ class App {
   }
   getStats() {
     const ft = [...this.frameTimes].sort((a, b) => a - b), n = ft.length || 1, avg = ft.reduce((a, b) => a + b, 0) / n, i = this.pipeline.info;
-    return { frames: ft.length, fpsAvg: 1000 / avg, msAvg: avg, msP95: ft[Math.floor(n * 0.95)] ?? 0, msMax: ft[n - 1] ?? 0, calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, heapMB: this.heapMB, tier: this.tier, dpr: this.pipeline.pixelRatio, width: this.pipeline.width, height: this.pipeline.height, gpu: this.caps.gpu, exteriorTriangles: this.exterior.triangles };
+    return { frames: ft.length, fpsAvg: 1000 / avg, msAvg: avg, msP95: ft[Math.floor(n * 0.95)] ?? 0, msMax: ft[n - 1] ?? 0, calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, heapMB: this.heapMB, tier: this.tier, dpr: this.pipeline.pixelRatio, width: this.pipeline.width, height: this.pipeline.height, gpu: this.caps.gpu, exteriorTriangles: this.exterior.triangles, shipModel: this.shipModel };
   }
   expose() {
     (window as any).__ship = {

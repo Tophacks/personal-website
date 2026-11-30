@@ -1,0 +1,454 @@
+{
+ "bridge": {
+  "id": "bridge",
+  "name": "Command Bridge",
+  "x0": -30,
+  "x1": 30,
+  "z0": -20,
+  "z1": 26,
+  "height": 15
+ },
+ "window": {
+  "from": -27,
+  "to": 27,
+  "y0": 1.1,
+  "y1": 12.6
+ },
+ "walls": [
+  {
+   "id": "north",
+   "plane": "z",
+   "at": 26,
+   "from": -30,
+   "to": 30,
+   "height": 15,
+   "window": {
+    "from": -27,
+    "to": 27,
+    "y0": 1.1,
+    "y1": 12.6
+   }
+  },
+  {
+   "id": "south",
+   "plane": "z",
+   "at": -20,
+   "from": -30,
+   "to": 30,
+   "height": 15
+  },
+  {
+   "id": "west",
+   "plane": "x",
+   "at": -30,
+   "from": -20,
+   "to": 26,
+   "height": 15
+  },
+  {
+   "id": "east",
+   "plane": "x",
+   "at": 30,
+   "from": -20,
+   "to": 26,
+   "height": 15
+  }
+ ],
+ "stations": [
+  {
+   "id": "about",
+   "section": "about",
+   "label": "Personnel Records",
+   "x": -15,
+   "z": -7,
+   "kind": "terminal",
+   "hotkey": "1",
+   "yaw": 1.1341691669813554
+  },
+  {
+   "id": "experience",
+   "section": "experience",
+   "label": "Service Records",
+   "x": -15,
+   "z": 7,
+   "kind": "terminal",
+   "hotkey": "3",
+   "yaw": 2.007423486608438
+  },
+  {
+   "id": "publications",
+   "section": "publications",
+   "label": "Research Archives",
+   "x": 15,
+   "z": -7,
+   "kind": "workstation",
+   "hotkey": "5",
+   "yaw": -1.1341691669813554
+  },
+  {
+   "id": "skills",
+   "section": "skills",
+   "label": "Engineering Systems",
+   "x": 15,
+   "z": 7,
+   "kind": "projector",
+   "hotkey": "2",
+   "yaw": -2.007423486608438
+  },
+  {
+   "id": "resume",
+   "section": "resume",
+   "label": "Personnel Archive",
+   "x": -5.5,
+   "z": 18,
+   "kind": "comms",
+   "hotkey": "6",
+   "yaw": 2.845046844520093
+  },
+  {
+   "id": "contact",
+   "section": "contact",
+   "label": "Communications",
+   "x": 5.5,
+   "z": 18,
+   "kind": "comms",
+   "hotkey": "7",
+   "yaw": -2.845046844520093
+  }
+ ],
+ "furniture": [
+  {
+   "x0": -29.7,
+   "x1": -27.2,
+   "z0": -17.5,
+   "z1": 23.5,
+   "tag": "consolesW"
+  },
+  {
+   "x0": 27.2,
+   "x1": 29.7,
+   "z0": -17.5,
+   "z1": 23.5,
+   "tag": "consolesE"
+  },
+  {
+   "x0": -26,
+   "x1": 26,
+   "z0": 24,
+   "z1": 26,
+   "tag": "windowLedge"
+  }
+ ],
+ "circles": [
+  {
+   "x": 0,
+   "z": 0,
+   "r": 3.1,
+   "tag": "commandTable"
+  },
+  {
+   "x": -18,
+   "z": -14,
+   "r": 0.7,
+   "tag": "pillar1"
+  },
+  {
+   "x": 18,
+   "z": -14,
+   "r": 0.7,
+   "tag": "pillar2"
+  },
+  {
+   "x": -18,
+   "z": 16,
+   "r": 0.7,
+   "tag": "pillar3"
+  },
+  {
+   "x": 18,
+   "z": 16,
+   "r": 0.7,
+   "tag": "pillar4"
+  },
+  {
+   "x": -15,
+   "z": -7,
+   "r": 1.1,
+   "tag": "station:about"
+  },
+  {
+   "x": -15,
+   "z": 7,
+   "r": 1.1,
+   "tag": "station:experience"
+  },
+  {
+   "x": 15,
+   "z": -7,
+   "r": 1.1,
+   "tag": "station:publications"
+  },
+  {
+   "x": 15,
+   "z": 7,
+   "r": 1.4,
+   "tag": "station:skills"
+  },
+  {
+   "x": -5.5,
+   "z": 18,
+   "r": 0.9,
+   "tag": "station:resume"
+  },
+  {
+   "x": 5.5,
+   "z": 18,
+   "r": 0.9,
+   "tag": "station:contact"
+  }
+ ],
+ "lightAnchors": [
+  {
+   "x": 0,
+   "y": 12,
+   "z": 0,
+   "i": 560,
+   "d": 60
+  },
+  {
+   "x": -18,
+   "y": 12,
+   "z": 10,
+   "i": 430,
+   "d": 50
+  },
+  {
+   "x": 18,
+   "y": 12,
+   "z": 10,
+   "i": 430,
+   "d": 50
+  },
+  {
+   "x": -18,
+   "y": 12,
+   "z": -10,
+   "i": 430,
+   "d": 50
+  },
+  {
+   "x": 18,
+   "y": 12,
+   "z": -10,
+   "i": 430,
+   "d": 50
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "z": 19,
+   "i": 340,
+   "d": 40
+  },
+  {
+   "x": -26,
+   "y": 8,
+   "z": 0,
+   "i": 200,
+   "d": 30
+  },
+  {
+   "x": 26,
+   "y": 8,
+   "z": 0,
+   "i": 200,
+   "d": 30
+  }
+ ],
+ "introKeys": [
+  {
+   "t": 0,
+   "p": [
+    -980,
+    420,
+    -1500
+   ],
+   "l": [
+    0,
+    -60,
+    320
+   ],
+   "fov": 34
+  },
+  {
+   "t": 7,
+   "p": [
+    -760,
+    300,
+    -800
+   ],
+   "l": [
+    0,
+    -60,
+    300
+   ],
+   "fov": 36
+  },
+  {
+   "t": 13,
+   "p": [
+    -480,
+    160,
+    -120
+   ],
+   "l": [
+    0,
+    -20,
+    120
+   ],
+   "fov": 42
+  },
+  {
+   "t": 18,
+   "p": [
+    -330,
+    90,
+    340
+   ],
+   "l": [
+    0,
+    6,
+    20
+   ],
+   "fov": 50
+  },
+  {
+   "t": 22,
+   "p": [
+    -170,
+    52,
+    330
+   ],
+   "l": [
+    0,
+    6,
+    26
+   ],
+   "fov": 56
+  },
+  {
+   "t": 25.5,
+   "p": [
+    -52,
+    24,
+    150
+   ],
+   "l": [
+    0,
+    5,
+    26
+   ],
+   "fov": 62
+  },
+  {
+   "t": 28.5,
+   "p": [
+    0,
+    7,
+    62
+   ],
+   "l": [
+    0,
+    4,
+    24
+   ],
+   "fov": 66
+  },
+  {
+   "t": 30.8,
+   "p": [
+    0,
+    3.4,
+    33
+   ],
+   "l": [
+    0,
+    3,
+    10
+   ],
+   "fov": 70
+  },
+  {
+   "t": 33,
+   "p": [
+    0,
+    2.2,
+    16
+   ],
+   "l": [
+    0,
+    3,
+    -4
+   ],
+   "fov": 72
+  },
+  {
+   "t": 35,
+   "p": [
+    0,
+    1.75,
+    12
+   ],
+   "l": [
+    0,
+    2.4,
+    -10
+   ],
+   "fov": 72
+  }
+ ],
+ "glassT": 31.4,
+ "projects": [
+  {
+   "id": "kinora",
+   "name": "Kinora"
+  },
+  {
+   "id": "cognitive-engine",
+   "name": "CognitiveEngine"
+  },
+  {
+   "id": "quadmates",
+   "name": "Quadmates"
+  },
+  {
+   "id": "transitops",
+   "name": "TransitOps"
+  },
+  {
+   "id": "mergerlab",
+   "name": "MergerLab"
+  },
+  {
+   "id": "neurosim",
+   "name": "NeuroSim 2.0"
+  },
+  {
+   "id": "staffflow",
+   "name": "Staffflow"
+  },
+  {
+   "id": "transitops-m",
+   "name": "TransitOps-M"
+  },
+  {
+   "id": "vision",
+   "name": "Person Detection"
+  }
+ ],
+ "hull": {
+  "stern": -420,
+  "bow": 1180,
+  "half": 300
+ }
+}

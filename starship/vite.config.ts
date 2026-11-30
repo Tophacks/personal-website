@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { renderClassic, renderJsonLd } from './src/ui/classic';
 
 /** Production-only Content-Security-Policy (the dev server needs inline HMR scripts and a websocket, so it is not applied there). */
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
+const CSP = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
 
 /**
  * Injects the crawlable, accessible portfolio, JSON-LD and links to the site's existing icon/fonts into

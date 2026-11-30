@@ -10,10 +10,13 @@ const root = resolve(import.meta.dirname, '..'); const ship = resolve(root, '..'
 let failed = 0; const ok = (c, m) => { console[c ? 'log' : 'error']((c ? '  ✓ ' : '  ✗ ') + m); if (!c) failed++; };
 const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
 
-console.log('1. Shipped bundle contains only HTML/JS/CSS (no images, models, audio or fonts)');
+console.log('1. Shipped bundle contains only HTML/JS/CSS plus the licensed models in ship/models (original geometry, CC0 textures)');
 const files = walk(ship).map(f => f.slice(ship.length + 1));
-const bad = files.filter(f => !['.html', '.js', '.css'].includes(extname(f)));
-ok(bad.length === 0, `ship/: ${files.length} files, all code${bad.length ? ' — unexpected: ' + bad.join(', ') : ''}`);
+const isModel = f => /^models\/(ship_(hi|lo)|[a-z0-9_]+)\.glb$/.test(f) || f === 'models/LICENSES.md';
+const bad = files.filter(f => !['.html', '.js', '.css'].includes(extname(f)) && !isModel(f));
+const models = files.filter(f => f.endsWith('.glb'));
+ok(bad.length === 0, `ship/: ${files.length} files (${models.length} glb)${bad.length ? ' — unexpected: ' + bad.join(', ') : ''}`);
+ok(models.length === 0 || (existsSync(join(ship, 'models', 'LICENSES.md')) && /CC0/.test(readFileSync(join(ship, 'models', 'LICENSES.md'), 'utf8'))), 'models/LICENSES.md documents CC0 sources');
 
 console.log('2. No binary assets or 3D/audio files in the source tree');
 const srcFiles = walk(join(root, 'src')); const forbidden = srcFiles.filter(f => /\.(png|jpe?g|webp|gif|glb|gltf|obj|fbx|mp3|wav|ogg|m4a|ktx2|hdr|exr|woff2?|ttf)$/i.test(f));

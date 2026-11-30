@@ -62,8 +62,12 @@ export class Exterior {
   /** Always drawn: hull, tiers, engines. */
   private shared = new THREE.Group();
   /** Tower shell: overlaps the bridge volume, so it is hidden once the camera is inside. */
-  tower = new THREE.Group();
+  tower: THREE.Object3D = new THREE.Group();
   triangles = 0;
+  /** engine glow sprites + plumes: shared by the procedural ship and the Blender model */
+  fx = new THREE.Group();
+  model: THREE.Object3D | null = null;
+  private proceduralTower: THREE.Object3D | null = null;
 
   constructor(private M: Mats, q: QualitySettings) {
     this.group.name = 'exterior';
@@ -71,7 +75,7 @@ export class Exterior {
     this.lod.position.set(0, -100, 380);
     this.detail.position.copy(this.lod.position).multiplyScalar(-1); this.low.position.copy(this.detail.position);
     this.lod.addLevel(this.detail, 0); this.lod.addLevel(this.low, 1500);
-    this.group.add(this.shared, this.tower, this.lod);
+    this.group.add(this.shared, this.tower, this.lod, this.fx);
     this.group.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
     this.detail.traverse(o => { if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).castShadow = false; });   // greebles are too small to read as shadows; halves shadow-pass cost
     this.triangles = 0; this.group.traverse(o => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; if (g?.attributes?.position) this.triangles += (g.index ? g.index.count : g.attributes.position.count) / 3; });
@@ -155,9 +159,9 @@ export class Exterior {
       // ring of auxiliary thrusters
       for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2, tr = r * 1.7; const t = this.add(new THREE.CylinderGeometry(2.6, 3.2, 8, 14), M.trim); t.rotation.x = -Math.PI / 2; t.position.set(n.x + Math.cos(a) * tr, n.y + Math.sin(a) * tr, z0 - 4); const tg = this.add(new THREE.CircleGeometry(2.1, 14), M.engineCore); tg.rotation.y = Math.PI; tg.position.set(n.x + Math.cos(a) * tr, n.y + Math.sin(a) * tr, z0 - 8.2); }
       const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, color: 0xaed6ff, opacity: 0.6 }));
-      sprite.scale.setScalar(r * 4.4); sprite.position.set(n.x, n.y, z0 - 45); this.glows.push(sprite); this.shared.add(sprite);
+      sprite.scale.setScalar(r * 4.4); sprite.position.set(n.x, n.y, z0 - 45); this.glows.push(sprite); this.fx.add(sprite);
       const plume = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.85, r * 0.1, r * 5, 32, 1, true), new THREE.MeshBasicMaterial({ map: plumeTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, opacity: 0.2, toneMapped: false, color: new THREE.Color(0.5, 0.8, 1).multiplyScalar(1.2) }));
-      plume.rotation.x = -Math.PI / 2; plume.position.set(n.x, n.y, z0 - 40 - r * 2.5); this.shared.add(plume);
+      plume.rotation.x = -Math.PI / 2; plume.position.set(n.x, n.y, z0 - 40 - r * 2.5); this.fx.add(plume);
     }
     // stern-face detail: lit trim bar and louvres
     const bars = new THREE.Group();
@@ -228,6 +232,18 @@ export class Exterior {
     for (const y of xr(-78, -10, 4)) for (let x = -76; x <= 76; x += 3.4) if (rnd() < 0.4) pts.push(x, y, 36.4 + 0);
     const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
     const wp = new THREE.Points(wg, new THREE.PointsMaterial({ color: new THREE.Color(1, 0.84, 0.55).multiplyScalar(0.95), size: 1.2, sizeAttenuation: false, toneMapped: false })); wp.frustumCulled = false; this.detail.add(wp);
+  }
+
+  /**
+   * Swap the procedural ship for the Blender-authored glTF model. The model must contain a node named "Tower"
+   * (the shell that overlaps the bridge and is hidden once the camera is inside). Returns false if it does not.
+   */
+  attachModel(root: THREE.Object3D): boolean {
+    const tower = root.getObjectByName('Tower'); if (!tower) return false;
+    this.shared.visible = false; this.lod.visible = false; this.proceduralTower = this.tower; this.tower.visible = false; this.tower = tower;
+    this.group.add(root); this.model = root; this.triangles = 0;
+    root.traverse(o => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; if (g?.attributes?.position) this.triangles += (g.index ? g.index.count : g.attributes.position.count) / 3; });
+    return true;
   }
 
   /** true once the camera is inside: hide the overlapping tower shell */
