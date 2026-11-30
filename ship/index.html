@@ -32,23 +32,23 @@
     <!-- boot / start screen -->
     <section id="boot" role="dialog" aria-modal="true" aria-labelledby="boot-title">
       <div class="boot-card">
-        <p class="eyebrow">Interactive 3D portfolio</p>
+        <p class="eyebrow">Interactive portfolio</p>
         <h1 id="boot-title">Nathaniel Powell</h1>
         <p class="lede">Software, Simulation &amp; Intelligent Systems · University of Waterloo</p>
-        <p class="boot-copy">Step aboard a starship and use its holographic systems to explore my work. Everything here — models, textures and sound — is original and generated in your browser.</p>
+        <p class="boot-copy">Step aboard a starship and use its holographic systems to explore my work.</p>
         <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading ship systems"><span id="progress-bar"></span></div>
         <p id="boot-status" class="status" aria-live="polite">Initialising…</p>
         <div class="boot-actions">
           <button id="btn-enter" class="btn primary" disabled>Enter the ship</button>
           <button id="btn-skip" class="btn" disabled>Skip intro</button>
-          <a id="btn-classic" class="btn ghost" href="#classic">Accessible version</a>
+          <a id="btn-classic" class="btn ghost" href="#classic">View portfolio</a>
         </div>
-        <div class="boot-opts">
+        <details class="boot-settings"><summary>Experience settings</summary><div class="boot-opts">
           <label class="check"><input type="checkbox" id="opt-sound"> Enable sound <span class="muted">(off by default)</span></label>
           <label class="sel">Graphics <select id="opt-quality" aria-label="Graphics quality"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
-        </div>
+        </div></details>
         <p id="boot-note" class="muted small"></p>
-        <p class="muted small">Prefer a simple page? <a href="../index.html">Open the original portfolio</a> or the <a href="#classic">accessible text version</a>.</p>
+        <p class="boot-original"><a href="../index.html">Original website</a></p>
       </div>
     </section>
 
