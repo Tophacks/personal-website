@@ -39,7 +39,7 @@ function enterClassic(reason?: string) {
   const c = $('classic'); c.removeAttribute('inert');
   $('app').setAttribute('hidden', ''); $('skip-classic').hidden = true;
   if (reason) { const n = document.createElement('p'); n.className = 'callout info'; n.textContent = reason; c.prepend(n); }
-  document.title = document.title.replace(' · Star Destroyer Portfolio', ' · Accessible Portfolio');
+  document.title = document.title.replace(' · 3D Portfolio', ' · Accessible Portfolio');
   c.querySelector<HTMLElement>('h1')?.setAttribute('tabindex', '-1'); c.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
   void loadFonts();
   (window as any).__ship = { mode: 'classic' };
@@ -104,7 +104,7 @@ class App {
     const env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     this.sceneExt.environment = env; this.sceneInt.environment = env; this.sceneExt.environmentIntensity = 0.12; this.sceneInt.environmentIntensity = 0.16; pm.dispose();
 
-    this.progress(28, 'Assembling the Star Destroyer…'); await tick();
+    this.progress(28, 'Assembling the starship…'); await tick();
     this.sky = new Sky(q.starCount); this.sceneExt.add(this.sky.group);
     this.exterior = new Exterior(this.M, q); this.exterior.setDetail(q.greebles); this.sceneExt.add(this.exterior.group);
     const sun = new THREE.DirectionalLight(0xfff4e6, 3.0); sun.position.set(500, 900, 300); this.sceneExt.add(sun);
