@@ -11,3 +11,5 @@ Textures derive from Poly Haven assets, licensed **CC0 1.0** (public domain). Cr
 | Blue Metal Plate | Rob Tuytel | https://polyhaven.com/a/blue_metal_plate |
 
 They were desaturated, tinted and repacked (ORM) by `starship/blender/process_textures.py`.
+
+`env.hdr` is "Blue Photo Studio" by Sergej Majboroda (CC0, https://polyhaven.com/a/blue_photo_studio), downsampled to 256x128 by `starship/blender/make_env.py`. It is used only for reflections.

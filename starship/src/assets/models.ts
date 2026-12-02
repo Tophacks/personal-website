@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
 /**
@@ -34,3 +35,11 @@ export function prepare(root: THREE.Object3D, o: { anisotropy: number; castShado
 
 /** Count triangles / unique materials for reporting. */
 export function stats(root: THREE.Object3D) { let tris = 0; const mats = new Set<THREE.Material>(); root.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) { const g = m.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; (Array.isArray(m.material) ? m.material : [m.material]).forEach(x => mats.add(x)); } }); return { tris, materials: mats.size }; }
+
+/** Small CC0 Poly Haven studio HDRI (public/models/env.hdr) used for physically based reflections. Resolves null on failure. */
+export function loadEnvironment(timeoutMs = 10000): Promise<THREE.DataTexture | null> {
+  return new Promise(res => {
+    const timer = setTimeout(() => res(null), timeoutMs);
+    new RGBELoader().load(new URL('models/env.hdr', document.baseURI).toString(), t => { clearTimeout(timer); t.mapping = THREE.EquirectangularReflectionMapping; res(t); }, undefined, () => { clearTimeout(timer); res(null); });
+  });
+}

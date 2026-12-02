@@ -23,6 +23,7 @@ Poly Haven (CC0)  ->  blender/process_textures.py  ->  blender/textures/*.png
 scripts/export-layout.mjs  ->  blender/layout.json   (bridge layout shared with the runtime)
 blender/build_ship.py --lod hi|lo   ->  blender/out/ship_{hi,lo}.glb
 blender/optimize.mjs               ->  public/models/ship_{hi,lo}.glb
+blender/make_env.py                ->  public/models/env.hdr  (108 KB CC0 studio HDRI for PBR reflections)
         (dedupe, prune, weld, quantize, WebP textures, EXT_meshopt_compression)
 src/assets/models.ts  (GLTFLoader + MeshoptDecoder)  ->  Exterior.attachModel()
 ```
@@ -36,6 +37,18 @@ Runtime behaviour:
   like the procedural tower.
 * Content-Security-Policy now allows `'wasm-unsafe-eval'` (the meshopt decoder is WebAssembly) and `blob:` for
   images/fetch (glTF textures). Nothing is loaded from a third-party origin.
+
+## Status of each requested improvement
+
+| Area | Status |
+|---|---|
+| Spacecraft exterior geometry | **Done**: Blender hull GLB (hi/lo) |
+| Physically based metallic materials | **Done**: ORM/normal/albedo maps from CC0 plates, baked AO, HDRI reflections |
+| Realistic lighting and shadows | **Partly**: model receives/casts shadows from the existing sun light; HDRI environment on the exterior. Bridge lighting unchanged |
+| Command bridge architecture | **Not done**: bridge is still procedural (`src/world/rooms/bridge.ts`); `blender/layout.json` is exported ready for a Blender bridge shell |
+| Holographic project displays | **Not done**: still procedural (`src/holo/*`) |
+| Cinematic camera movement | **Not done**: still the existing Hermite path; a Blender camera GLB is not yet exported |
+| Environmental detail | **Partly**: hull greebles, trench and plating now in the model |
 
 ## Budgets (measured)
 

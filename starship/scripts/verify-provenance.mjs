@@ -12,7 +12,7 @@ const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirec
 
 console.log('1. Shipped bundle contains only HTML/JS/CSS plus the licensed models in ship/models (original geometry, CC0 textures)');
 const files = walk(ship).map(f => f.slice(ship.length + 1));
-const isModel = f => /^models\/(ship_(hi|lo)|[a-z0-9_]+)\.glb$/.test(f) || f === 'models/LICENSES.md';
+const isModel = f => /^models\/(ship_(hi|lo)|[a-z0-9_]+)\.glb$/.test(f) || f === 'models/LICENSES.md' || f === 'models/env.hdr';
 const bad = files.filter(f => !['.html', '.js', '.css'].includes(extname(f)) && !isModel(f));
 const models = files.filter(f => f.endsWith('.glb'));
 ok(bad.length === 0, `ship/: ${files.length} files (${models.length} glb)${bad.length ? ' — unexpected: ' + bad.join(', ') : ''}`);
@@ -41,6 +41,6 @@ console.log('   dev-only licences (not shipped):', JSON.stringify(devLic));
 
 console.log('6. Bundle does not embed names of commercial game assets');
 const bundle = files.filter(f => f.endsWith('.js')).map(f => readFileSync(join(ship, f), 'utf8')).join('\n');
-ok(!/\.(glb|gltf|fbx)['"`]/i.test(bundle), 'no model file references'); ok(!/(Battlefront|Squadrons|Jedi: Fallen Order|Knights of the Old Republic)/i.test(code.map(c => c[1]).join('\n')), 'no commercial-game asset names in source');
+ok(!/\.(gltf|fbx)['"`]/i.test(bundle) && !/(?<!models\/\$\{[a-z]+\})\.glb['"`]/i.test(bundle.replace(/models\/\$\{\w+\}\.glb/g, '')), 'no external model references (only the bundled models/<name>.glb loader)'); ok(!/(Battlefront|Squadrons|Jedi: Fallen Order|Knights of the Old Republic)/i.test(code.map(c => c[1]).join('\n')), 'no commercial-game asset names in source');
 
 console.log(failed ? `\nFAILED: ${failed} check(s)` : '\nAll provenance checks passed.'); process.exit(failed ? 1 : 0);
