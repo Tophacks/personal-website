@@ -13,6 +13,16 @@ test.describe('Blender ship model', () => {
     noErrors(errors);
   });
 
+  test('high tier uses the detailed hull with shadows and bloom', async ({ page }, info) => {
+    test.setTimeout(400_000);
+    const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
+    await page.goto('/ship/index.html?quality=high');
+    await page.waitForFunction(() => (window as any).__ship?.state === 'intro', null, { timeout: 300_000 });
+    expect(await ship(page, s => s.app.shipModel)).toBe('ship_hi');
+    for (const t of [10, 20, 27]) { await page.evaluate(t => (window as any).__ship.seekIntro(t), t); await page.waitForTimeout(4000); await shot(page, info, `model-high-${t}s`); }
+    expect(errors).toEqual([]);
+  });
+
   test('?procedural keeps the generated hull; a missing model falls back without errors that break the page', async ({ page }) => {
     await page.route('**/models/*', r => r.abort());
     const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
