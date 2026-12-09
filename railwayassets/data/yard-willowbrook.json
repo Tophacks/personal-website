@@ -1,0 +1,106 @@
+{
+ "id": "go.willowbrook-rmf",
+ "name": "Willowbrook Rail Maintenance Facility - GENERIC LAYOUT, PLANNING MODEL",
+ "frog_number": 8.0,
+ "lead_radius": 150.0,
+ "alpha": 0.1248376199919147,
+ "note": "Turnout positions from the yard planning model (assumed layout). Switch stands, point tips and frog plates are schematic markers added in the viewer, not modelled switch components.",
+ "turnouts": [
+  {
+   "track": "T1",
+   "role": "inspection",
+   "x": 40.0,
+   "side": -1
+  },
+  {
+   "track": "T2",
+   "role": "fuelling",
+   "x": 85.0,
+   "side": 1
+  },
+  {
+   "track": "T3",
+   "role": "wash",
+   "x": 130.0,
+   "side": -1
+  },
+  {
+   "track": "T4",
+   "role": "maintenance",
+   "x": 175.0,
+   "side": 1
+  },
+  {
+   "track": "T5",
+   "role": "maintenance",
+   "x": 220.0,
+   "side": -1
+  },
+  {
+   "track": "T6",
+   "role": "stabling",
+   "x": 265.0,
+   "side": 1
+  },
+  {
+   "track": "T7",
+   "role": "stabling",
+   "x": 310.0,
+   "side": -1
+  },
+  {
+   "track": "T8",
+   "role": "stabling",
+   "x": 355.0,
+   "side": 1
+  },
+  {
+   "track": "T9",
+   "role": "stabling",
+   "x": 400.0,
+   "side": -1
+  },
+  {
+   "track": "T10",
+   "role": "stabling",
+   "x": 445.0,
+   "side": 1
+  },
+  {
+   "track": "T11",
+   "role": "stabling",
+   "x": 490.0,
+   "side": -1
+  },
+  {
+   "track": "T12",
+   "role": "stabling",
+   "x": 535.0,
+   "side": 1
+  },
+  {
+   "track": "T13",
+   "role": "stabling",
+   "x": 580.0,
+   "side": -1
+  },
+  {
+   "track": "T14",
+   "role": "stabling",
+   "x": 625.0,
+   "side": 1
+  },
+  {
+   "track": "T15",
+   "role": "stabling",
+   "x": 670.0,
+   "side": -1
+  },
+  {
+   "track": "T16",
+   "role": "stabling",
+   "x": 715.0,
+   "side": 1
+  }
+ ]
+}
